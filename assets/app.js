@@ -56,16 +56,102 @@
     d.algorithms.forEach(function (a) { d.algoById[a.id] = a; });
   }
 
+  var ICONS = {
+    pulse: '<path d="M3 12h4l2-6 4 12 2-6h6" />',
+    layers: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',
+    route: '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
+    atom: '<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M8 7h7"/>'
+  };
+  function icon(name, size) {
+    return '<svg viewBox="0 0 24 24" width="' + (size || 20) + '" height="' + (size || 20) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
+  }
+  var STATUS_COLOR = { "Confirmed solution": "#15803d", "Proposed": "#2563eb", "In research": "#f59e0b", "No solution": "#dc2626", "Unknown": "#64748b", "Not required": "#2f6f60" };
+
   function renderAll() {
     var d = state.data;
-    $("#last-updated").innerHTML = "Data last updated <strong>" + esc(d.meta.last_updated) + "</strong><br><span class=\"small\">" + d.chains.length + " chains · " + d.rows.length + " components</span>";
+    $("#last-updated").innerHTML = "Data updated <strong>" + esc(d.meta.last_updated) + "</strong>";
+    $("#hero-scope").textContent = d.chains.length + " chains · " + d.rows.length + " components · " + d.algorithms.length + " algorithms";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-icon]"), function (el) { el.innerHTML = icon(el.dataset.icon, 20); });
     renderSummary(); renderLegend(); renderHeatmap(); setupFilters(); renderTable();
-    renderChainTabs(); renderAlgorithms(); renderChangelog(); renderMethodology();
+    renderChainCards(); renderChainTabs(); renderAlgorithms(); renderChangelog(); renderMethodology();
+    setupChrome();
     applyHash();
     window.addEventListener("hashchange", applyHash);
   }
 
-  /* ---------- Summary ---------- */
+  /* ---------- Chrome: theme, nav, reveal, tooltip, counters ---------- */
+  function setupChrome() {
+    var root = document.documentElement, btn = $("#theme-toggle");
+    function syncBtn() { btn.setAttribute("aria-label", root.getAttribute("data-theme") === "dark" ? "Switch to light theme" : "Switch to dark theme"); }
+    syncBtn();
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("pqc-theme", next); } catch (e) {}
+      syncBtn();
+    });
+    var bar = $("#topbar");
+    window.addEventListener("scroll", function () { bar.classList.toggle("scrolled", window.scrollY > 8); }, { passive: true });
+
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !reduce) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.04 });
+      Array.prototype.forEach.call(reveals, function (el) { io.observe(el); });
+    } else { Array.prototype.forEach.call(reveals, function (el) { el.classList.add("in"); }); }
+
+    var links = Array.prototype.slice.call(document.querySelectorAll("#nav a"));
+    var secs = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    if ("IntersectionObserver" in window) {
+      var vis = {};
+      var so = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { vis[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+        var best = null, bv = 0;
+        Object.keys(vis).forEach(function (k) { if (vis[k] > bv) { bv = vis[k]; best = k; } });
+        links.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + best); });
+      }, { rootMargin: "-70px 0px -45% 0px", threshold: [0, 0.1, 0.3, 0.6] });
+      secs.forEach(function (s) { if (s) so.observe(s); });
+    }
+
+    // counters + meter animation
+    Array.prototype.forEach.call(document.querySelectorAll("[data-count]"), function (el) {
+      var target = parseFloat(el.dataset.count), t0 = null, dur = 1100;
+      if (reduce) { el.textContent = target; return; }
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var k = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(target * e);
+        if (k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+    var arc = $("#meter-arc");
+    if (arc) requestAnimationFrame(function () { requestAnimationFrame(function () { arc.style.strokeDashoffset = arc.dataset.final; }); });
+
+    // tooltip
+    var tip = $("#tip");
+    function place(e) {
+      var x = e.clientX + 14, y = e.clientY + 16, w = tip.offsetWidth, h = tip.offsetHeight;
+      if (x + w > window.innerWidth - 8) x = e.clientX - w - 14;
+      if (y + h > window.innerHeight - 8) y = e.clientY - h - 14;
+      tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+    }
+    document.addEventListener("mouseover", function (e) {
+      var t = e.target.closest("[data-tip]");
+      if (!t) return;
+      tip.textContent = t.getAttribute("data-tip"); tip.hidden = false; place(e);
+    });
+    document.addEventListener("mousemove", function (e) { if (!tip.hidden) place(e); });
+    document.addEventListener("mouseout", function (e) { if (e.target.closest("[data-tip]")) tip.hidden = true; });
+  }
+
+  /* ---------- Summary / hero ---------- */
   function renderSummary() {
     var d = state.data, rows = d.rows;
     var cells = {}, shorCells = 0, totalCells = 0;
@@ -82,22 +168,65 @@
     }).length;
     var shorRows = rows.filter(function (r) { return r.vulnerability === "shor"; }).length;
     var noSol = rows.filter(function (r) { return r.status === "No solution"; }).length;
-    var cards = [
-      [d.chains.length, "Chains tracked"],
-      [Math.round(100 * shorCells / Math.max(totalCells, 1)) + "%", "Chain × stage cells with a Shor-broken primitive (" + shorCells + "/" + totalCells + ")"],
-      [shorRows + " / " + rows.length, "Components using Shor-broken cryptography"],
-      [confirmedChains, "Chains with a confirmed (mainnet, protocol-level) PQ solution"],
-      [proposedChains, "Chains with at least one concrete PQ proposal"],
-      [noPlan, "Chains with no public PQ plan for any exposed component"],
-      [noSol, "Exposed components with no public proposal"]
+    var pct = Math.round(100 * shorCells / Math.max(totalCells, 1));
+
+    // meter (donut) + status mix
+    var C = 2 * Math.PI * 80, counts = {};
+    rows.forEach(function (r) { counts[r.status] = (counts[r.status] || 0) + 1; });
+    var order = ["Confirmed solution", "Proposed", "In research", "Unknown", "No solution", "Not required"];
+    var mix = order.filter(function (s) { return counts[s]; }).map(function (s) {
+      return '<span class="' + statusClass(s) + '" style="flex:' + counts[s] + '" data-tip="' + esc(s + ": " + counts[s] + " components") + '"></span>';
+    }).join("");
+    var mixLegend = order.filter(function (s) { return counts[s]; }).map(function (s) {
+      return '<span><i style="background:' + STATUS_COLOR[s] + '"></i>' + esc(s) + " " + counts[s] + "</span>";
+    }).join("");
+    $("#hero-meter").innerHTML =
+      '<div class="meter"><svg viewBox="0 0 200 200" role="img" aria-label="' + pct + ' percent of chain and stage cells use Shor-broken cryptography">' +
+      '<defs><linearGradient id="mgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f87171"/></linearGradient></defs>' +
+      '<circle class="track" cx="100" cy="100" r="80" fill="none" stroke-width="14"/>' +
+      '<circle id="meter-arc" class="arc" cx="100" cy="100" r="80" fill="none" stroke-width="14" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-final="' + (C * (1 - pct / 100)).toFixed(1) + '"/></svg>' +
+      '<div class="center"><div class="pct"><span data-count="' + pct + '">0</span><small>%</small></div><div class="cap">Shor-exposed</div></div></div>' +
+      '<div class="meter-label">Quantum exposure</div>' +
+      '<div class="meter-sub">' + shorCells + " of " + totalCells + " chain × stage cells depend on a primitive a quantum computer breaks outright.</div>" +
+      '<div class="mixbar" aria-hidden="true">' + mix + "</div><div class=\"mixlegend\">" + mixLegend + "</div>";
+
+    var stats = [
+      ["blue", d.chains.length, "", "Chains tracked"],
+      ["red", shorRows, " / " + rows.length, "Components on Shor-broken cryptography"],
+      ["green", confirmedChains, "", "Chains with a confirmed mainnet PQ solution"],
+      ["violet", proposedChains, "", "Chains with at least one concrete PQ proposal"],
+      ["amber", noPlan, "", "Chains with no public PQ plan for any exposed component"],
+      ["red", noSol, "", "Exposed components with no public proposal"]
     ];
-    $("#summary-cards").innerHTML = cards.map(function (c) {
-      return '<div class="card"><div class="num">' + esc(c[0]) + '</div><div class="lbl">' + esc(c[1]) + "</div></div>";
+    $("#summary-cards").innerHTML = stats.map(function (c) {
+      return '<div class="stat ' + c[0] + '"><div class="num"><span data-count="' + c[1] + '">0</span><small>' + esc(c[2]) + '</small></div><div class="lbl">' + esc(c[3]) + "</div></div>";
     }).join("");
-    var ctx = (d.meta.context || []).map(function (c) {
-      return "<div><strong>" + esc(c.date) + "</strong>: " + esc(c.text) + " " + link(c.url, "Source") + "</div>";
+    $("#context").innerHTML = (d.meta.context || []).map(function (c) {
+      return "<div><strong>" + esc(c.date) + "</strong>" + esc(c.text) + " " + link(c.url, "Source") + "</div>";
     }).join("");
-    $("#context").innerHTML = ctx;
+  }
+
+  /* ---------- Chain cards ---------- */
+  function renderChainCards() {
+    var d = state.data, order = ["Confirmed solution", "Proposed", "In research", "Unknown", "No solution", "Not required"];
+    $("#chain-grid").innerHTML = d.chains.map(function (c) {
+      var rs = d.rows.filter(function (r) { return r.chain === c.id; });
+      var counts = {}; rs.forEach(function (r) { counts[r.status] = (counts[r.status] || 0) + 1; });
+      var exposed = rs.filter(function (r) { return r.vulnerability === "shor"; });
+      var addressed = exposed.filter(function (r) { return r.status === "Proposed" || r.status === "Confirmed solution"; }).length;
+      var bar = order.filter(function (s) { return counts[s]; }).map(function (s) {
+        return '<span class="' + statusClass(s) + '" style="flex:' + counts[s] + '" data-tip="' + esc(s + ": " + counts[s]) + '"></span>';
+      }).join("");
+      var legend = order.filter(function (s) { return counts[s]; }).map(function (s) { return esc(s) + " " + counts[s]; }).join(" · ");
+      var pctExp = Math.round(100 * exposed.length / Math.max(rs.length, 1));
+      return '<a class="ccard" href="#chain=' + esc(c.id) + '">' +
+        '<div class="ccard-top"><h3>' + esc(c.name) + '</h3>' + (c.symbol && c.symbol !== "-" ? '<span class="sym">' + esc(c.symbol) + "</span>" : "") + "</div>" +
+        '<div class="cons">' + esc(c.consensus) + "</div>" +
+        '<div class="kpis"><div><b>' + exposed.length + '</b>Shor-exposed</div><div><b>' + addressed + '</b>with proposal</div><div><b>' + rs.length + "</b>components</div></div>" +
+        '<div><div class="exposure" data-tip="' + pctExp + '% of components are Shor-exposed"><span style="width:' + pctExp + '%"></span></div></div>' +
+        '<div><div class="bar" aria-hidden="true">' + bar + '</div><div class="bar-legend">' + legend + "</div></div>" +
+        '<span class="go">View transaction journey ' + icon("route", 14) + "</span></a>";
+    }).join("");
   }
 
   function renderLegend() {
@@ -110,15 +239,15 @@
   function renderHeatmap() {
     var d = state.data;
     var head = "<thead><tr><th scope=\"col\">Chain</th>" + d.stages.map(function (s) {
-      return '<th scope="col" title="' + esc(s.description) + '">' + esc(s.name) + "</th>";
+      return '<th scope="col" data-tip="' + esc(s.description) + '">' + esc(s.name) + "</th>";
     }).join("") + "</tr></thead>";
     var body = "<tbody>" + d.chains.map(function (c) {
       return '<tr><th scope="row"><a href="#chain=' + esc(c.id) + '">' + esc(c.name) + "</a></th>" + d.stages.map(function (s) {
         var rs = d.rows.filter(function (r) { return r.chain === c.id && r.stage === s.id; });
-        if (!rs.length) return '<td class="na" title="No component tracked at this stage">–</td>';
+        if (!rs.length) return '<td class="na" data-tip="No component tracked at this stage">–</td>';
         var w = worst(rs);
-        var tip = c.name + " · " + s.name + "\n" + rs.map(function (r) { return "• " + r.component + " — " + r.status; }).join("\n");
-        return '<td class="' + statusClass(w) + '"><button type="button" data-chain="' + esc(c.id) + '" data-stage="' + esc(s.id) + '" title="' + esc(tip) + '" aria-label="' + esc(c.name + ", " + s.name + ": " + w) + '">' + esc(w) + (rs.length > 1 ? ' <span class="small">(' + rs.length + ")</span>" : "") + "</button></td>";
+        var tip = c.name + " · " + s.name + "\n" + rs.map(function (r) { return "• " + r.component + " — " + r.status; }).join("\n") + "\n(click to filter table)";
+        return '<td class="' + statusClass(w) + '"><button type="button" data-chain="' + esc(c.id) + '" data-stage="' + esc(s.id) + '" data-tip="' + esc(tip) + '" aria-label="' + esc(c.name + ", " + s.name + ": " + w) + '">' + esc(w) + (rs.length > 1 ? ' <span class="small">(' + rs.length + ")</span>" : "") + "</button></td>";
       }).join("") + "</tr>";
     }).join("") + "</tbody>";
     var t = $("#heatmap");
@@ -207,17 +336,17 @@
       th.classList.toggle("asc", th.dataset.sort === state.sortKey && state.sortDir === 1);
       th.classList.toggle("desc", th.dataset.sort === state.sortKey && state.sortDir === -1);
     });
-    $("#row-count").textContent = "Showing " + rows.length + " of " + d.rows.length + " components.";
+    $("#row-count").textContent = "showing " + rows.length + " / " + d.rows.length + " components";
     $("#detail-table tbody").innerHTML = rows.map(function (r) {
       return "<tr>" +
-        '<td><a href="#chain=' + esc(r.chain) + '">' + esc(d.chainById[r.chain].name) + "</a></td>" +
-        "<td>" + esc(d.stageById[r.stage].name) + "</td>" +
-        "<td>" + esc(r.component) + (r.notes ? '<div class="muted small">' + esc(r.notes) + "</div>" : "") + "</td>" +
-        "<td>" + algoList(r) + "</td>" +
-        '<td class="vuln-' + esc(r.vulnerability) + '">' + esc(VULN_LABEL[r.vulnerability] || r.vulnerability) + "</td>" +
-        "<td>" + proposalList(r) + "</td>" +
-        "<td>" + pill(r.status) + "</td>" +
-        '<td class="src">' + sourceLinks(r) + "</td></tr>";
+        '<td data-label="Chain"><a href="#chain=' + esc(r.chain) + '">' + esc(d.chainById[r.chain].name) + "</a></td>" +
+        '<td data-label="Stage">' + esc(d.stageById[r.stage].name) + "</td>" +
+        '<td data-label="Component">' + esc(r.component) + (r.notes ? '<div class="muted small">' + esc(r.notes) + "</div>" : "") + "</td>" +
+        '<td data-label="Algorithms">' + algoList(r) + "</td>" +
+        '<td data-label="Impact" class="vuln vuln-' + esc(r.vulnerability) + '">' + esc(VULN_LABEL[r.vulnerability] || r.vulnerability) + "</td>" +
+        '<td data-label="Proposals">' + proposalList(r) + "</td>" +
+        '<td data-label="Status">' + pill(r.status) + "</td>" +
+        '<td data-label="Sources" class="src">' + sourceLinks(r) + "</td></tr>";
     }).join("") || '<tr><td colspan="8" class="muted">No components match these filters.</td></tr>';
   }
 
@@ -242,27 +371,27 @@
     var counts = {};
     rows.forEach(function (r) { counts[r.status] = (counts[r.status] || 0) + 1; });
     var bar = STATUS_ORDER.slice().reverse().filter(function (s) { return counts[s]; }).map(function (s) {
-      return '<span class="' + statusClass(s) + '" style="flex:' + counts[s] + '" title="' + esc(s + ": " + counts[s]) + '"></span>';
+      return '<span class="' + statusClass(s) + '" style="flex:' + counts[s] + '" data-tip="' + esc(s + ": " + counts[s]) + '"></span>';
     }).join("");
     var barLegend = STATUS_ORDER.slice().reverse().filter(function (s) { return counts[s]; }).map(function (s) { return esc(s) + " " + counts[s]; }).join(" · ");
-    var html = '<div class="chain-head"><div><h3>' + esc(c.name) + (c.symbol && c.symbol !== "-" ? ' <span class="muted">(' + esc(c.symbol) + ")</span>" : "") + "</h3>" +
+    var html = '<div class="chain-head"><div><h3>' + esc(c.name) + (c.symbol && c.symbol !== "-" ? ' <span class="sym">' + esc(c.symbol) + "</span>" : "") + "</h3>" +
       "<p>" + esc(c.summary) + "</p>" +
-      "<h3>Key proposals &amp; plans</h3><ul>" + (c.headline_proposals || []).map(function (p) {
+      "<h3>Key proposals &amp; plans</h3><ul class=\"plist\">" + (c.headline_proposals || []).map(function (p) {
         return "<li>" + link(p.url, p.label) + (p.status && p.status !== "-" ? ' <span class="muted small">(' + esc(p.status) + ")</span>" : "") + "</li>";
       }).join("") + "</ul></div>" +
-      '<div class="kv"><div><b>Consensus:</b> ' + esc(c.consensus) + "</div>" +
-      "<div><b>Why included:</b> " + esc(c.inclusion) + "</div>" +
-      (c.rank ? "<div><b>Market-cap rank (CoinGecko, " + esc(d.meta.chain_selection.snapshot_date) + "):</b> #" + esc(c.rank) + "</div>" : "") +
-      "<div><b>Last checked:</b> " + esc(c.last_checked) + "</div>" +
-      '<div class="bar" aria-hidden="true">' + bar + '</div><div class="small muted">' + barLegend + "</div></div></div>" +
+      '<div class="box kv"><div><b>Consensus</b><br>' + esc(c.consensus) + "</div>" +
+      "<div><b>Why included</b><br>" + esc(c.inclusion) + "</div>" +
+      (c.rank ? "<div><b>Market-cap rank</b><br>#" + esc(c.rank) + " on CoinGecko (" + esc(d.meta.chain_selection.snapshot_date) + ")</div>" : "") +
+      "<div><b>Last checked</b><br>" + esc(c.last_checked) + "</div>" +
+      '<div class="bar" aria-hidden="true">' + bar + '</div><div class="bar-legend">' + barLegend + "</div></div></div>" +
       "<h3>Transaction journey</h3>" +
-      '<div class="table-scroll"><table class="data"><thead><tr><th>Stage</th><th>Component</th><th>Algorithms</th><th>Quantum impact</th><th>Proposals</th><th>Status</th><th>Sources</th></tr></thead><tbody>' +
+      '<div class="table-scroll"><table class="data stack"><thead><tr><th>Stage</th><th>Component</th><th>Algorithms</th><th>Quantum impact</th><th>Proposals</th><th>Status</th><th>Sources</th></tr></thead><tbody>' +
       d.stages.map(function (s) {
         var rs = rows.filter(function (r) { return r.stage === s.id; });
-        if (!rs.length) return '<tr><td>' + esc(s.name) + '</td><td colspan="6" class="muted">No separate component tracked at this stage.</td></tr>';
+        if (!rs.length) return '<tr><td data-label="Stage">' + esc(s.name) + '</td><td colspan="6" class="muted">No separate component tracked at this stage.</td></tr>';
         return rs.map(function (r) {
-          return "<tr><td>" + esc(s.name) + "</td><td>" + esc(r.component) + (r.notes ? '<div class="muted small">' + esc(r.notes) + "</div>" : "") + "</td><td>" + algoList(r) +
-            '</td><td class="vuln-' + esc(r.vulnerability) + '">' + esc(VULN_LABEL[r.vulnerability]) + "</td><td>" + proposalList(r) + "</td><td>" + pill(r.status) + '</td><td class="src">' + sourceLinks(r) + "</td></tr>";
+          return '<tr><td data-label="Stage">' + esc(s.name) + '</td><td data-label="Component">' + esc(r.component) + (r.notes ? '<div class="muted small">' + esc(r.notes) + "</div>" : "") + '</td><td data-label="Algorithms">' + algoList(r) +
+            '</td><td data-label="Impact" class="vuln vuln-' + esc(r.vulnerability) + '">' + esc(VULN_LABEL[r.vulnerability]) + '</td><td data-label="Proposals">' + proposalList(r) + '</td><td data-label="Status">' + pill(r.status) + '</td><td data-label="Sources" class="src">' + sourceLinks(r) + "</td></tr>";
         }).join("");
       }).join("") + "</tbody></table></div>";
     $("#chain-detail").innerHTML = html;
@@ -289,7 +418,7 @@
           var used = d.rows.filter(function (r) { return r.algorithms.indexOf(a.id) >= 0; }).map(function (r) { return r.chain; });
           var uniq = used.filter(function (x, i) { return used.indexOf(x) === i; }).length;
           return '<tr id="algo-' + esc(a.id) + '"><td><strong>' + esc(a.name) + '</strong><div class="muted small">' + esc(a.family) + "</div></td>" +
-            '<td class="vuln-' + (a.impact === "pq" ? "none" : esc(a.impact)) + '">' + esc(a.severity) + "</td>" +
+            '<td class="vuln vuln-' + esc(a.impact) + '">' + esc(a.severity) + "</td>" +
             "<td>" + esc(a.used_by) + (uniq ? '<div class="muted small">' + uniq + " tracked chain(s)</div>" : "") + "</td>" +
             "<td>" + esc(a.note) + "</td><td>" + esc(a.replacements) + "</td>" +
             '<td class="src">' + (a.sources || []).map(function (u, i) { return link(u, "[" + (i + 1) + "] " + host(u)); }).join(" ") + "</td></tr>";

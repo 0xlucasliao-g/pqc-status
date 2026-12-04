@@ -2,7 +2,7 @@
 
 A vendor-neutral, static dashboard tracking how major blockchains are preparing for quantum computers: which cryptographic algorithms each chain uses at every step of a transaction's life (key generation → signing → hashing → P2P → mempool → block production → consensus → finality → state commitments → bridges/ZK), whether **Shor's algorithm breaks** them or **Grover's algorithm weakens** them, what has been **proposed**, and whether anything is **confirmed** on mainnet.
 
-- `index.html` + `assets/`: the site (vanilla JS, no build step, no trackers, no external requests besides the linked sources)
+- `index.html` + `assets/`: the site (vanilla JS, no build step, no trackers, dark/light theme; only external request is Google Fonts (Inter, JetBrains Mono) with system-font fallback)
 - `data/pqc-status.json`: all data (rows carry source links and `last_checked` dates)
 - `data/changelog.json`: daily update log
 - `UPDATE_GUIDE.md`: how the daily scan updates the data

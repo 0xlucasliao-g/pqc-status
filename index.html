@@ -1,97 +1,141 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Post-Quantum Readiness Tracker</title>
   <meta name="description" content="Independent tracker of post-quantum cryptography readiness across major blockchains: algorithms per lifecycle stage, Shor/Grover exposure, proposals and status.">
-  <link rel="icon" href="data:,">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='4' fill='%2338bdf8'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' fill='none' stroke='%2338bdf8' stroke-width='1.6'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' transform='rotate(60 16 16)' fill='none' stroke='%2338bdf8' stroke-width='1.6'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' transform='rotate(120 16 16)' fill='none' stroke='%2338bdf8' stroke-width='1.6'/%3E%3C/svg%3E">
+  <script>try{var t=localStorage.getItem("pqc-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <div>
-        <h1>Post-Quantum Readiness Tracker</h1>
-        <p class="tagline">Which cryptography each blockchain relies on, from key generation to finality, what a quantum computer breaks, and what has been proposed to fix it.</p>
-      </div>
-      <div class="updated" id="last-updated" aria-live="polite">Loading…</div>
+  <a class="skip" href="#overview">Skip to content</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Post-Quantum Readiness Tracker">
+        <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="3.4" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/></g></svg>
+        <span>PQ Tracker</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Sections">
+        <a href="#overview">Overview</a>
+        <a href="#chain-cards">Chains</a>
+        <a href="#matrix">Matrix</a>
+        <a href="#details">Details</a>
+        <a href="#chains">Drill-down</a>
+        <a href="#algorithms">Algorithms</a>
+        <a href="#changelog">Changelog</a>
+        <a href="#methodology">Method</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
     </div>
-    <nav class="wrap nav" aria-label="Sections">
-      <a href="#overview">Overview</a>
-      <a href="#matrix">Matrix</a>
-      <a href="#details">Detail table</a>
-      <a href="#chains">Chains</a>
-      <a href="#algorithms">Algorithms</a>
-      <a href="#changelog">Changelog</a>
-      <a href="#methodology">Methodology</a>
-    </nav>
   </header>
 
-  <main class="wrap">
-    <noscript><p class="notice">This dashboard renders from <a href="data/pqc-status.json">data/pqc-status.json</a> and needs JavaScript.</p></noscript>
-    <div id="load-error" class="notice error" hidden></div>
-
-    <section id="overview" aria-labelledby="overview-h">
-      <h2 id="overview-h">Overview</h2>
-      <div class="cards" id="summary-cards"></div>
-      <div class="context" id="context"></div>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="badges">
+            <span class="badge live"><i class="dot"></i><span id="last-updated">Loading…</span></span>
+            <span class="badge" id="hero-scope"></span>
+          </div>
+          <h1 id="hero-title">Post-Quantum <span class="grad">Readiness Tracker</span></h1>
+          <p class="thesis">Every signature, handshake and commitment on a blockchain's journey from <em>send</em> to <em>finalized</em>: what a quantum computer breaks, and what the industry has actually shipped to fix it.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#matrix">Explore the matrix
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn" href="#algorithms">Shor vs Grover</a>
+          </div>
+        </div>
+        <div class="hero-meter glass" id="hero-meter" aria-live="polite"></div>
+      </div>
+      <div class="wrap">
+        <div class="stats" id="summary-cards"></div>
+      </div>
     </section>
 
-    <section id="matrix" aria-labelledby="matrix-h">
-      <h2 id="matrix-h">Chain × lifecycle-stage matrix</h2>
-      <p class="hint">Each cell shows the <em>least-ready</em> status among that stage's components. Click a cell to filter the detail table.</p>
-      <div class="legend" id="legend"></div>
-      <div class="table-scroll"><table class="heatmap" id="heatmap"></table></div>
-    </section>
+    <div class="wrap content">
+      <noscript><p class="notice">This dashboard renders from <a href="data/pqc-status.json">data/pqc-status.json</a> and needs JavaScript.</p></noscript>
+      <div id="load-error" class="notice error" hidden></div>
 
-    <section id="details" aria-labelledby="details-h">
-      <h2 id="details-h">Detail table</h2>
-      <form class="filters" id="filters" onsubmit="return false">
-        <label>Chain <select id="f-chain"><option value="">All</option></select></label>
-        <label>Stage <select id="f-stage"><option value="">All</option></select></label>
-        <label>Quantum impact <select id="f-vuln"><option value="">All</option></select></label>
-        <label>Status <select id="f-status"><option value="">All</option></select></label>
-        <label class="grow">Search <input type="search" id="f-q" placeholder="algorithm, proposal, component…"></label>
-        <button type="button" id="f-reset">Reset</button>
-      </form>
-      <p class="hint" id="row-count"></p>
-      <div class="table-scroll"><table class="data" id="detail-table">
-        <thead><tr>
-          <th data-sort="chain" scope="col">Chain</th>
-          <th data-sort="stage" scope="col">Stage</th>
-          <th data-sort="component" scope="col">Component</th>
-          <th scope="col">Algorithms</th>
-          <th data-sort="vulnerability" scope="col">Quantum impact</th>
-          <th scope="col">Proposals</th>
-          <th data-sort="status" scope="col">Status</th>
-          <th scope="col">Sources</th>
-        </tr></thead>
-        <tbody></tbody>
-      </table></div>
-    </section>
+      <section id="overview" class="panel reveal" aria-labelledby="overview-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="pulse"></span><div><h2 id="overview-h">Why now</h2><p class="sub">Recent events shaping the migration timeline.</p></div></div>
+        <div class="context" id="context"></div>
+      </section>
 
-    <section id="chains" aria-labelledby="chains-h">
-      <h2 id="chains-h">Per-chain drill-down</h2>
-      <div class="chain-tabs" id="chain-tabs" role="tablist"></div>
-      <div id="chain-detail"></div>
-    </section>
+      <section id="chain-cards" class="reveal" aria-labelledby="cc-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="layers"></span><div><h2 id="cc-h">Chains at a glance</h2><p class="sub">Status mix across each chain's tracked components. Select a chain for its full transaction journey.</p></div></div>
+        <div class="chain-grid" id="chain-grid"></div>
+      </section>
 
-    <section id="algorithms" aria-labelledby="algorithms-h">
-      <h2 id="algorithms-h">Algorithm reference</h2>
-      <p class="hint"><strong>Shor's algorithm</strong> solves factoring and discrete logarithms in polynomial time, so it <em>breaks</em> RSA and every elliptic-curve or pairing-based scheme outright. <strong>Grover's algorithm</strong> gives only a quadratic speed-up for brute-force search, so it <em>weakens</em> hashes and symmetric ciphers (roughly halving their security bits), which larger outputs or keys offset.</p>
-      <div id="algo-groups"></div>
-    </section>
+      <section id="matrix" class="panel reveal" aria-labelledby="matrix-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="grid"></span><div><h2 id="matrix-h">Chain × lifecycle-stage matrix</h2><p class="sub">Each cell shows the <em>least-ready</em> status among that stage's components. Hover for detail, click to filter the table below.</p></div></div>
+        <div class="legend" id="legend"></div>
+        <div class="table-scroll"><table class="heatmap" id="heatmap"></table></div>
+      </section>
 
-    <section id="changelog" aria-labelledby="changelog-h">
-      <h2 id="changelog-h">Changelog</h2>
-      <ol class="changelog" id="changelog-list"></ol>
-    </section>
+      <section id="details" class="panel reveal" aria-labelledby="details-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="table"></span><div><h2 id="details-h">Detail table</h2><p class="sub">Every algorithm at every stage, with proposals and sources. Click a column header to sort.</p></div></div>
+        <form class="filters" id="filters" onsubmit="return false">
+          <label>Chain <select id="f-chain"><option value="">All</option></select></label>
+          <label>Stage <select id="f-stage"><option value="">All</option></select></label>
+          <label>Quantum impact <select id="f-vuln"><option value="">All</option></select></label>
+          <label>Status <select id="f-status"><option value="">All</option></select></label>
+          <label class="grow">Search <input type="search" id="f-q" placeholder="algorithm, proposal, component…"></label>
+          <button type="button" class="btn small" id="f-reset">Reset</button>
+        </form>
+        <p class="hint mono" id="row-count"></p>
+        <div class="table-scroll"><table class="data stack" id="detail-table">
+          <thead><tr>
+            <th data-sort="chain" scope="col">Chain</th>
+            <th data-sort="stage" scope="col">Stage</th>
+            <th data-sort="component" scope="col">Component</th>
+            <th scope="col">Algorithms</th>
+            <th data-sort="vulnerability" scope="col">Quantum impact</th>
+            <th scope="col">Proposals</th>
+            <th data-sort="status" scope="col">Status</th>
+            <th scope="col">Sources</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </section>
 
-    <section id="methodology" aria-labelledby="methodology-h">
-      <h2 id="methodology-h">Methodology &amp; sources</h2>
-      <div id="methodology-body"></div>
-    </section>
+      <section id="chains" class="panel reveal" aria-labelledby="chains-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="route"></span><div><h2 id="chains-h">Per-chain drill-down</h2><p class="sub">The full transaction journey for one chain.</p></div></div>
+        <div class="chain-tabs" id="chain-tabs" role="tablist"></div>
+        <div id="chain-detail"></div>
+      </section>
+
+      <section id="algorithms" class="panel reveal" aria-labelledby="algorithms-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="atom"></span><div><h2 id="algorithms-h">Algorithm reference</h2><p class="sub">What each quantum algorithm does to the primitives blockchains use.</p></div></div>
+        <div class="duo">
+          <div class="duo-card shor"><h3>Shor's algorithm <span class="tag-red">breaks</span></h3><p>Solves factoring and discrete logarithms in polynomial time, so RSA and every elliptic-curve or pairing-based scheme fall outright. Keys, signatures and key exchanges need replacing.</p></div>
+          <div class="duo-card grover"><h3>Grover's algorithm <span class="tag-amber">weakens</span></h3><p>Only a quadratic speed-up for brute-force search: hashes and symmetric ciphers lose roughly half their security bits, which larger outputs or keys offset.</p></div>
+        </div>
+        <div id="algo-groups"></div>
+      </section>
+
+      <section id="changelog" class="panel reveal" aria-labelledby="changelog-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="clock"></span><div><h2 id="changelog-h">Changelog</h2><p class="sub">Daily scan results, newest first.</p></div></div>
+        <ol class="changelog" id="changelog-list"></ol>
+      </section>
+
+      <section id="methodology" class="panel reveal" aria-labelledby="methodology-h">
+        <div class="sec-head"><span class="sec-icon" data-icon="book"></span><div><h2 id="methodology-h">Methodology &amp; sources</h2><p class="sub">How chains, stages and statuses are defined.</p></div></div>
+        <div id="methodology-body"></div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -99,6 +143,7 @@
       <p>Independent, vendor-neutral tracker. Data: <a href="data/pqc-status.json">pqc-status.json</a> · <a href="data/changelog.json">changelog.json</a>. Not financial or security advice: always check the linked primary sources.</p>
     </div>
   </footer>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
   <script src="assets/app.js" defer></script>
 </body>
 </html>
