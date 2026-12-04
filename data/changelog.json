@@ -2,6 +2,55 @@
   "entries": [
     {
       "date": "2026-12-04",
+      "chain": "hyperliquid",
+      "type": "status-change",
+      "summary": "Hyperliquid says PQ signatures are a top priority; technical proposal expected Q1 2027, then testnet and mainnet. Keys, signing and mempool rows move from No solution to In research.",
+      "url": "https://www.coindesk.com/business/2026/12/04/hyperliquid-says-its-main-blockchain-is-well-positioned-to-move-to-post-quantum"
+    },
+    {
+      "date": "2026-12-04",
+      "chain": "xrpl",
+      "type": "statement",
+      "summary": "Ripple CEO: XRPL quantum safety is a 2027 priority ('2028 is no longer soon enough'); PQ signatures already running on a community testnet.",
+      "url": "https://www.theblock.co/news/ecosystems/2026-12-04-ripple-ceo-says-firm-moving-faster-to-make-xrp-quantum-safe-as-crypto-scrambles-to-upgrade-security-450165"
+    },
+    {
+      "date": "2026-12-04",
+      "chain": "xrpl",
+      "type": "implementation",
+      "summary": "rippled PR #8815 (ML-DSA-44 behind the Quantum amendment) moved out of draft and is open for review; companion draft PRs #8816, #8825 (UOV) and #8835 were closed unmerged.",
+      "url": "https://github.com/XRPLF/rippled/pull/8815"
+    },
+    {
+      "date": "2026-12-04",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "Draft text for ZIP 2007 (Quantum Recoverability for Transparent Funds) proposed in zips PR #1508; not yet merged.",
+      "url": "https://github.com/zcash/zips/pull/1508"
+    },
+    {
+      "date": "2026-12-02",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "Draft ZIPs for Xiphos and Full Post-Quantum Privacy opened as draft PR #1499 (not previously indexed).",
+      "url": "https://github.com/zcash/zips/pull/1499"
+    },
+    {
+      "date": "2026-12-04",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "bitcoin/bips PR #2388 proposes restoring depth-zero Script execution in BIP-360 (P2MR); open, unmerged. BIP-360 remains Draft.",
+      "url": "https://github.com/bitcoin/bips/pull/2388"
+    },
+    {
+      "date": "2026-12-03",
+      "chain": "all",
+      "type": "context",
+      "summary": "NIST remains confident in its PQC standards after assessing the Anthropic research, urges faster migration and will soon publish a more aggressive deprecation timeline.",
+      "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
+    },
+    {
+      "date": "2026-12-04",
       "chain": "all",
       "type": "initial",
       "summary": "Initial dataset: 12 chains, full lifecycle inventory; all sources checked 2026-12-04.",
