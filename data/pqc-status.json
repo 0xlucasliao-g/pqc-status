@@ -1,0 +1,3764 @@
+{
+  "meta": {
+    "title": "Post-Quantum Readiness Tracker",
+    "last_updated": "2026-12-04",
+    "schema_version": 1,
+    "description": "Cryptographic inventory of major blockchains across the transaction lifecycle, with quantum exposure and post-quantum migration status.",
+    "chain_selection": {
+      "method": "Top 10 layer-1 chains by native-asset market cap on CoinGecko (snapshot 2026-12-04), excluding stablecoins, tokenised real-world assets, exchange tokens and application tokens; plus Polygon PoS and Tempo, which were explicitly requested.",
+      "source": "https://www.coingecko.com/",
+      "snapshot_date": "2026-12-04",
+      "excluded_examples": [
+        "USDT",
+        "USDC",
+        "Figure Heloc",
+        "LEO",
+        "USDS",
+        "WhiteBIT Coin",
+        "Chainlink (LINK)"
+      ],
+      "snapshot_file": "data/snapshots/coingecko-top40-2026-12-04.json",
+      "ranked_l1s": [
+        "Bitcoin",
+        "Ethereum",
+        "BNB Chain",
+        "XRP Ledger",
+        "Solana",
+        "TRON",
+        "Zcash",
+        "Hyperliquid",
+        "Dogecoin",
+        "Monero"
+      ],
+      "next_in_line": "Cardano (ADA, CoinGecko rank 18) would be the 11th L1."
+    },
+    "context": [
+      {
+        "date": "2026-12-02",
+        "text": "NSA, CISA and ONCD joint statement: AI companies disclosed discoveries affecting some cryptography in use; not an immediate, widespread threat, but agencies urge an accelerated PQC transition.",
+        "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+      },
+      {
+        "date": "2026-11-30",
+        "text": "CIRG assessment of Anthropic's quantum quasi-polynomial attack on some module-lattice problems: no practical impact on ML-KEM/ML-DSA today, but lower long-term confidence in structured lattices; unstructured lattices and hash-based schemes unaffected.",
+        "url": "https://cirg.org/statements/1/"
+      },
+      {
+        "date": "2024-08-13",
+        "text": "NIST published FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA). FN-DSA (FIPS 206) and HQC drafts were still pending as of Dec 2026.",
+        "url": "https://csrc.nist.gov/pubs/fips/204/final"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "keygen",
+      "name": "Key generation & addresses",
+      "description": "Key pairs, HD derivation and how addresses/account IDs are derived from public keys."
+    },
+    {
+      "id": "signing",
+      "name": "Transaction signing",
+      "description": "Signature scheme (and, for privacy chains, proofs) that authorise a transaction."
+    },
+    {
+      "id": "txhash",
+      "name": "Transaction hashing & IDs",
+      "description": "Hash functions used for transaction IDs and signing digests."
+    },
+    {
+      "id": "p2p",
+      "name": "P2P / network transport",
+      "description": "Node discovery, handshakes and transport encryption between nodes."
+    },
+    {
+      "id": "mempool",
+      "name": "Mempool & propagation",
+      "description": "Unconfirmed transactions in flight: public keys (and encrypted payloads) are exposed here before inclusion."
+    },
+    {
+      "id": "proposal",
+      "name": "Block production",
+      "description": "How a block producer / leader / miner seals or signs a proposed block."
+    },
+    {
+      "id": "consensus",
+      "name": "Consensus votes & aggregation",
+      "description": "Validator votes, attestations, quorum certificates and signature aggregation."
+    },
+    {
+      "id": "finality",
+      "name": "Finality",
+      "description": "Mechanism that makes a block irreversible (probabilistic or economic finality)."
+    },
+    {
+      "id": "state",
+      "name": "Block sealing & state commitments",
+      "description": "Merkle/Patricia trees, block hashes, blob/data commitments and other state commitments."
+    },
+    {
+      "id": "bridges",
+      "name": "Light clients, bridges & ZK",
+      "description": "Light-client proofs, bridges, on-chain verification precompiles and ZK proof systems."
+    }
+  ],
+  "statuses": [
+    {
+      "id": "Confirmed solution",
+      "description": "A post-quantum replacement is activated on mainnet at protocol level."
+    },
+    {
+      "id": "Proposed",
+      "description": "A concrete design is public: an improvement proposal (BIP/EIP/BEP/TIP/SIMD/XLS/ZIP), an implementation PR, or an official core-team plan that names the scheme."
+    },
+    {
+      "id": "In research",
+      "description": "Acknowledged on a roadmap or under research/prototyping, but no concrete specification yet."
+    },
+    {
+      "id": "No solution",
+      "description": "Vulnerable and no public proposal found."
+    },
+    {
+      "id": "Unknown",
+      "description": "The cryptography in use or the plan could not be verified from public sources."
+    },
+    {
+      "id": "Not required",
+      "description": "Not Shor-exposed: only Grover-weakened with ample output size (e.g. 256-bit hashes), or no cryptography involved. No migration needed."
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "shor",
+      "label": "Shor-broken",
+      "description": "Public-key primitive whose security reduces to factoring or discrete log; a cryptographically relevant quantum computer (CRQC) breaks it outright."
+    },
+    {
+      "id": "grover",
+      "label": "Grover-weakened",
+      "description": "Hash or symmetric primitive; Grover gives at most a quadratic speed-up, mitigated by adequate output/key sizes."
+    },
+    {
+      "id": "none",
+      "label": "No cryptography",
+      "description": "No cryptographic primitive at this stage (e.g. the longest-chain rule)."
+    },
+    {
+      "id": "unknown",
+      "label": "Unknown",
+      "description": "Primitive not publicly documented."
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "ecdsa-secp256k1",
+      "name": "ECDSA (secp256k1)",
+      "family": "Elliptic-curve signature",
+      "impact": "shor",
+      "severity": "Broken",
+      "used_by": "Bitcoin, Ethereum, BNB Chain, TRON, Dogecoin, Zcash transparent, XRPL (default), Polygon, Hyperliquid, Tempo",
+      "note": "Shor solves the elliptic-curve discrete log, recovering the private key from any revealed public key (or from a signature via public-key recovery). Roughly 2,300 logical qubits estimated for 256-bit curves (Roetteler et al., 2017).",
+      "replacements": "ML-DSA (FIPS 204), FN-DSA/Falcon, SLH-DSA (FIPS 205), XMSS/LMS/WOTS",
+      "sources": [
+        "https://arxiv.org/abs/quant-ph/9508027",
+        "https://arxiv.org/abs/1706.06752",
+        "https://csrc.nist.gov/pubs/ir/8547/ipd"
+      ]
+    },
+    {
+      "id": "ecdsa-p256",
+      "name": "ECDSA (P-256 / secp256r1, WebAuthn passkeys)",
+      "family": "Elliptic-curve signature",
+      "impact": "shor",
+      "severity": "Broken",
+      "used_by": "Tempo (P-256 and WebAuthn accounts), passkey smart accounts",
+      "note": "Same ECDLP weakness as secp256k1. NIST IR 8547 (draft) proposes deprecating 112/128-bit ECC after 2030 and disallowing it after 2035.",
+      "replacements": "ML-DSA, SLH-DSA, FN-DSA",
+      "sources": [
+        "https://arxiv.org/abs/quant-ph/9508027",
+        "https://csrc.nist.gov/pubs/ir/8547/ipd"
+      ]
+    },
+    {
+      "id": "schnorr-bip340",
+      "name": "Schnorr (BIP-340, secp256k1)",
+      "family": "Elliptic-curve signature",
+      "impact": "shor",
+      "severity": "Broken",
+      "used_by": "Bitcoin Taproot",
+      "note": "Taproot outputs put the (tweaked) public key directly in the output, so keys are exposed for as long as coins sit there (long-exposure).",
+      "replacements": "Hash-based or lattice signatures via a new output type",
+      "sources": [
+        "https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki",
+        "https://bips.dev/360/"
+      ]
+    },
+    {
+      "id": "ed25519",
+      "name": "Ed25519 / EdDSA",
+      "family": "Elliptic-curve signature (Curve25519)",
+      "impact": "shor",
+      "severity": "Broken",
+      "used_by": "Solana (address = public key), XRPL (opt-in), Tempo validator identity, CometBFT node keys, BSC cross-chain light client",
+      "note": "Twisted-Edwards ECDLP, broken by Shor exactly like ECDSA. On Solana the address is the public key, so every account is long-exposed.",
+      "replacements": "ML-DSA, FN-DSA, SLH-DSA, XMSS/WOTS",
+      "sources": [
+        "https://arxiv.org/abs/quant-ph/9508027",
+        "https://solana.com/news/solana-is-going-post-quantum"
+      ]
+    },
+    {
+      "id": "bls12-381",
+      "name": "BLS signatures (BLS12-381)",
+      "family": "Pairing-based signature",
+      "impact": "shor",
+      "severity": "Broken",
+      "used_by": "Ethereum consensus, BNB Chain fast finality, Solana Alpenglow votes, Tempo threshold certificates",
+      "note": "Discrete logs in the pairing groups fall to Shor, letting an attacker forge validator votes or aggregates. No quantum-safe scheme with BLS-style native aggregation is known; chains are moving to hash-based signatures plus SNARK/STARK aggregation.",
+      "replacements": "XMSS-family hash-based signatures with STARK aggregation (Ethereum leanXMSS, Solana Ax)",
+      "sources": [
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://eips.ethereum.org/EIPS/eip-8530"
+      ]
+    },
+    {
+      "id": "bls-threshold",
+      "name": "Threshold BLS + DKG",
+      "family": "Pairing-based threshold signature",
+      "impact": "shor",
+      "severity": "Broken",
+      "used_by": "Tempo (Simplex BFT committee)",
+      "note": "Committee key shares and the network identity are BLS12-381 keys; recovering the group secret would let an attacker forge finalization certificates.",
+      "replacements": "No standardised PQ threshold signature yet",
+      "sources": [
+        "https://tempo.com/developers/docs/guide/node/consensus-and-dkg"
+      ]
+    },
+    {
+      "id": "bn254",
+      "name": "BN254 (alt_bn128) pairings",
+      "family": "Pairing curve",
+      "impact": "shor",
+      "severity": "Broken",
+      "used_by": "EVM precompiles 0x06-0x08 (Ethereum, BNB Chain, Polygon), Solana alt_bn128 syscalls, Groth16/PLONK verifiers",
+      "note": "Shor breaks the underlying discrete logs, making pairing-based proof verification forgeable.",
+      "replacements": "Hash-based STARK / FRI proofs",
+      "sources": [
+        "https://github.com/bnb-chain/BEPs/pull/713",
+        "https://arxiv.org/abs/quant-ph/9508027"
+      ]
+    },
+    {
+      "id": "kzg",
+      "name": "KZG polynomial commitments",
+      "family": "Pairing-based commitment",
+      "impact": "shor",
+      "severity": "Broken",
+      "used_by": "Ethereum blobs (EIP-4844), BNB Chain blobs (BEP-336)",
+      "note": "Binding relies on discrete log in BLS12-381; a quantum attacker could recover the trusted-setup trapdoor and open commitments to arbitrary data.",
+      "replacements": "Hash-based (FRI / Merkle) commitments",
+      "sources": [
+        "https://eips.ethereum.org/EIPS/eip-4844",
+        "https://pq.ethereum.org/"
+      ]
+    },
+    {
+      "id": "pairing-snark",
+      "name": "Pairing / DL-based SNARKs (Groth16, PLONK-KZG, Halo 2 IPA)",
+      "family": "Zero-knowledge proof systems",
+      "impact": "shor",
+      "severity": "Broken (soundness)",
+      "used_by": "Zcash Sapling (Groth16) and Orchard (Halo 2), bridge and rollup verifiers, Agglayer EC wrapper",
+      "note": "Soundness depends on discrete-log hardness, so a quantum adversary could forge proofs (e.g. counterfeit shielded value). The zero-knowledge (privacy) property is typically statistical and survives.",
+      "replacements": "STARKs / hash-based or lattice-based SNARKs",
+      "sources": [
+        "https://zips.z.cash/zip-2005",
+        "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/",
+        "https://polygon.technology/blog/polygon-post-quantum-readiness"
+      ]
+    },
+    {
+      "id": "pedersen",
+      "name": "Pedersen commitments, Pedersen/Sinsemilla hashes, Bulletproofs",
+      "family": "Discrete-log commitments",
+      "impact": "shor",
+      "severity": "Broken (binding)",
+      "used_by": "Monero RingCT amounts and Bulletproofs+, Zcash Sapling (Pedersen hash), Orchard (Sinsemilla)",
+      "note": "Hiding is information-theoretic, but binding (no hidden inflation / collision resistance) depends on discrete log.",
+      "replacements": "Hash-based or lattice commitments",
+      "sources": [
+        "https://www.getmonero.org/resources/moneropedia/ringCT.html",
+        "https://zips.z.cash/zip-2005"
+      ]
+    },
+    {
+      "id": "ring-sig",
+      "name": "Ring signatures (CLSAG) and stealth addresses",
+      "family": "Elliptic-curve (Curve25519)",
+      "impact": "shor",
+      "severity": "Broken",
+      "used_by": "Monero",
+      "note": "Spend authorisation, key images and one-time (stealth) address derivation all rely on Curve25519 discrete logs.",
+      "replacements": "No PQ replacement deployed or specified",
+      "sources": [
+        "https://docs.getmonero.org/cryptography/",
+        "https://github.com/monero-project/research-lab/issues/151"
+      ]
+    },
+    {
+      "id": "redjubjub",
+      "name": "RedJubjub / RedPallas",
+      "family": "Elliptic-curve signature (Schnorr-style)",
+      "impact": "shor",
+      "severity": "Broken",
+      "used_by": "Zcash shielded spend authorisation and binding signatures",
+      "note": "Re-randomizable Schnorr signatures on the Jubjub and Pallas curves.",
+      "replacements": "Under research (Shielded Labs Epoch)",
+      "sources": [
+        "https://zips.z.cash/protocol/protocol.pdf",
+        "https://zips.z.cash/zip-2005"
+      ]
+    },
+    {
+      "id": "ecdh",
+      "name": "ECDH / X25519 / ECIES key exchange",
+      "family": "Elliptic-curve key agreement",
+      "impact": "shor",
+      "severity": "Broken (harvest now, decrypt later)",
+      "used_by": "Ethereum/BSC/Polygon RLPx, libp2p Noise, Bitcoin BIP-324, TLS 1.3, CometBFT SecretConnection, Solana QUIC, Zcash/Monero note encryption",
+      "note": "Recorded traffic or ciphertext can be decrypted once a CRQC exists, so exposure accrues today even though nothing can be forged retroactively.",
+      "replacements": "ML-KEM (FIPS 203), hybrid X25519MLKEM768",
+      "sources": [
+        "https://csrc.nist.gov/pubs/fips/203/final",
+        "https://github.com/bnb-chain/BEPs/pull/713"
+      ]
+    },
+    {
+      "id": "rsa",
+      "name": "RSA / finite-field Diffie-Hellman",
+      "family": "Integer factorisation / discrete log",
+      "impact": "shor",
+      "severity": "Broken",
+      "used_by": "Web PKI and TLS certificates for RPC endpoints (not used in the core protocols tracked here)",
+      "note": "Factoring falls to Shor; Gidney (2025) estimates RSA-2048 could be factored with under one million noisy qubits in under a week.",
+      "replacements": "ML-KEM, ML-DSA",
+      "sources": [
+        "https://arxiv.org/abs/2505.15917",
+        "https://csrc.nist.gov/pubs/ir/8547/ipd"
+      ]
+    },
+    {
+      "id": "sha256",
+      "name": "SHA-256 / SHA-256d",
+      "family": "Hash",
+      "impact": "grover",
+      "severity": "Weakened (adequate)",
+      "used_by": "Bitcoin, Dogecoin, TRON, Zcash headers, Solana PoH, Ethereum SSZ",
+      "note": "Grover gives a quadratic speed-up for preimages (256 to ~128-bit). Quantum collision search gains little in practice. Considered quantum-adequate.",
+      "replacements": "None needed",
+      "sources": [
+        "https://arxiv.org/abs/quant-ph/9605043",
+        "https://csrc.nist.gov/pubs/ir/8547/ipd"
+      ]
+    },
+    {
+      "id": "sha512",
+      "name": "SHA-512 / SHA-512Half / HMAC-SHA512",
+      "family": "Hash",
+      "impact": "grover",
+      "severity": "Weakened (adequate)",
+      "used_by": "XRPL (SHA-512Half), BIP-32 HD wallets, Ed25519 internals",
+      "note": "Large output; Grover leaves ample margin.",
+      "replacements": "None needed",
+      "sources": [
+        "https://xrpl.org/docs/references/protocol/data-types/basic-data-types",
+        "https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki"
+      ]
+    },
+    {
+      "id": "ripemd160",
+      "name": "RIPEMD-160 (HASH160 addresses)",
+      "family": "Hash",
+      "impact": "grover",
+      "severity": "Weakened (smallest margin)",
+      "used_by": "Bitcoin/Dogecoin/Zcash P2PKH and P2WPKH, XRPL account IDs",
+      "note": "160-bit output gives ~80-bit generic quantum preimage resistance. Grover parallelises poorly, so this is not considered the practical threat, but it has the smallest margin of the hashes tracked here.",
+      "replacements": "256-bit hash outputs (BIP-360 uses 256-bit)",
+      "sources": [
+        "https://arxiv.org/abs/quant-ph/9605043",
+        "https://bips.dev/360/"
+      ]
+    },
+    {
+      "id": "keccak256",
+      "name": "Keccak-256 / SHA-3",
+      "family": "Hash",
+      "impact": "grover",
+      "severity": "Weakened (adequate)",
+      "used_by": "Ethereum and EVM chains (addresses, MPT), TRON addresses, Monero",
+      "note": "256-bit output; ~128-bit quantum preimage resistance.",
+      "replacements": "None needed",
+      "sources": [
+        "https://arxiv.org/abs/quant-ph/9605043",
+        "https://github.com/bnb-chain/BEPs/pull/713"
+      ]
+    },
+    {
+      "id": "blake",
+      "name": "BLAKE2b / BLAKE3",
+      "family": "Hash",
+      "impact": "grover",
+      "severity": "Weakened (adequate)",
+      "used_by": "Zcash (txid ZIP-244, Equihash), Solana accounts lattice hash (BLAKE3), Monero RandomX",
+      "note": "Same Grover margin as other 256-bit hashes.",
+      "replacements": "None needed",
+      "sources": [
+        "https://zips.z.cash/zip-0244",
+        "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0215-accounts-lattice-hash.md"
+      ]
+    },
+    {
+      "id": "poseidon",
+      "name": "Poseidon / arithmetisation-friendly hashes",
+      "family": "Hash (ZK-friendly)",
+      "impact": "grover",
+      "severity": "Weakened (adequate; younger design)",
+      "used_by": "Zcash Orchard nullifiers, ZK proving systems, Ethereum lean-consensus research",
+      "note": "Generic Grover margin like other hashes, but these designs are newer and less studied classically; the Ethereum Foundation runs a $1M Poseidon Prize for cryptanalysis.",
+      "replacements": "Parameter hardening as research matures",
+      "sources": [
+        "https://ethereum.org/roadmap/security/quantum-resistance/"
+      ]
+    },
+    {
+      "id": "pow-hash",
+      "name": "Proof-of-work hashes (SHA-256d, Scrypt, Equihash, RandomX)",
+      "family": "Hash / memory-hard PoW",
+      "impact": "grover",
+      "severity": "Weakened (mining speed-up only)",
+      "used_by": "Bitcoin, Dogecoin, Zcash, Monero",
+      "note": "Grover would give a quadratic mining speed-up in theory; quantum hardware is far slower per operation than ASICs, so this is not considered the main threat. Signatures are.",
+      "replacements": "None needed",
+      "sources": [
+        "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/",
+        "https://arxiv.org/abs/quant-ph/9605043"
+      ]
+    },
+    {
+      "id": "aes",
+      "name": "AES-128 / AES-256, ChaCha20-Poly1305",
+      "family": "Symmetric cipher",
+      "impact": "grover",
+      "severity": "Weakened (use 256-bit keys)",
+      "used_by": "Transport encryption after key exchange, keystores, RandomX",
+      "note": "Grover halves effective key length: AES-128 to ~64-bit (upgrade advised), AES-256 / ChaCha20 to ~128-bit (adequate). In transports the weak link is the ECDH key exchange, not the cipher.",
+      "replacements": "256-bit keys",
+      "sources": [
+        "https://arxiv.org/abs/quant-ph/9605043",
+        "https://csrc.nist.gov/pubs/ir/8547/ipd"
+      ]
+    },
+    {
+      "id": "ml-kem",
+      "name": "ML-KEM (FIPS 203, Kyber)",
+      "family": "Lattice KEM",
+      "impact": "pq",
+      "severity": "PQ replacement",
+      "used_by": "Hybrid TLS (X25519MLKEM768), BEP-708 proposal",
+      "note": "Final NIST standard (Aug 2024). Module-lattice based; see the Nov 2026 CIRG note on structured lattices.",
+      "replacements": "-",
+      "sources": [
+        "https://csrc.nist.gov/pubs/fips/203/final",
+        "https://cirg.org/statements/1/"
+      ]
+    },
+    {
+      "id": "ml-dsa",
+      "name": "ML-DSA (FIPS 204, Dilithium)",
+      "family": "Lattice signature",
+      "impact": "pq",
+      "severity": "PQ replacement",
+      "used_by": "Proposed by XRPL, TRON, BNB Chain, Polygon, Ethereum precompile EIPs, Solana recovery keys",
+      "note": "Final NIST standard. 2,420-byte signatures (ML-DSA-44). Module-lattice based.",
+      "replacements": "-",
+      "sources": [
+        "https://csrc.nist.gov/pubs/fips/204/final",
+        "https://cirg.org/statements/1/"
+      ]
+    },
+    {
+      "id": "fn-dsa",
+      "name": "FN-DSA (Falcon, FIPS 206 pending)",
+      "family": "Lattice signature (NTRU)",
+      "impact": "pq",
+      "severity": "PQ replacement (standard pending)",
+      "used_by": "Proposed by TRON (Falcon-512), Ethereum EIP-8052, Solana prototype",
+      "note": "Compact (~666-byte) signatures; NIST draft still in development as of Dec 2026.",
+      "replacements": "-",
+      "sources": [
+        "https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/7z-y5qp-W2Y/m/a11CmUsuBQAJ"
+      ]
+    },
+    {
+      "id": "slh-dsa",
+      "name": "SLH-DSA (FIPS 205, SPHINCS+)",
+      "family": "Stateless hash-based signature",
+      "impact": "pq",
+      "severity": "PQ replacement",
+      "used_by": "Tempo (first PQ scheme), BNB Chain BEP-736, Polygon, Zcash Bonsai (variant)",
+      "note": "Security rests only on hash functions; large signatures (7,856 B for the 128s set).",
+      "replacements": "-",
+      "sources": [
+        "https://csrc.nist.gov/pubs/fips/205/final",
+        "https://tempo.com/blog/tempo-is-going-post-quantum/"
+      ]
+    },
+    {
+      "id": "xmss",
+      "name": "XMSS / LMS / WOTS (stateful hash-based)",
+      "family": "Stateful hash-based signature",
+      "impact": "pq",
+      "severity": "PQ replacement",
+      "used_by": "Ethereum leanXMSS (EIP-8530), Solana Quantumglow 'Ax', Solana Winternitz vault",
+      "note": "NIST SP 800-208. Small and fast but stateful (key reuse is catastrophic), which suits validators that sign once per slot.",
+      "replacements": "-",
+      "sources": [
+        "https://csrc.nist.gov/pubs/sp/800/208/final",
+        "https://eips.ethereum.org/EIPS/eip-8530",
+        "https://github.com/blueshift-gg/solana-winternitz-vault/"
+      ]
+    },
+    {
+      "id": "stark",
+      "name": "STARKs / FRI (hash-based proofs)",
+      "family": "Hash-based proof system",
+      "impact": "pq",
+      "severity": "PQ replacement",
+      "used_by": "Ethereum leanVM aggregation, Polygon Plonky3/SP1 inner proofs, Zcash Epoch candidate",
+      "note": "Plausibly post-quantum; relies on collision-resistant hashes.",
+      "replacements": "-",
+      "sources": [
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://polygon.technology/blog/polygon-post-quantum-readiness"
+      ]
+    },
+    {
+      "id": "hqc",
+      "name": "HQC (code-based KEM)",
+      "family": "Code-based KEM",
+      "impact": "pq",
+      "severity": "PQ replacement (standard pending)",
+      "used_by": "Backup KEM to ML-KEM",
+      "note": "Selected by NIST in March 2025; draft standard not yet published as of Dec 2026.",
+      "replacements": "-",
+      "sources": [
+        "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption"
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "bitcoin",
+      "name": "Bitcoin",
+      "symbol": "BTC",
+      "rank": 1,
+      "mcap_bn": 1049.9,
+      "inclusion": "Top 10 by market cap",
+      "consensus": "Nakamoto proof-of-work (SHA-256d)",
+      "summary": "No PQ signature is live or specified. BIP-360 (P2MR, Draft) removes Taproot's key-path spend to stop long-exposure attacks but adds no PQ signature; BIP-361 (Draft) sketches a phased sunset of legacy signatures. On 3 Dec 2026 nine developers made PQ signatures their top priority, with proposals (scheme, Script integration, new output type) targeted by end of January 2027.",
+      "headline_proposals": [
+        {
+          "label": "BIP-360 Pay-to-Merkle-Root (P2MR)",
+          "url": "https://bips.dev/360/",
+          "status": "Draft"
+        },
+        {
+          "label": "BIP-361 PQ Migration and Legacy Signature Sunset",
+          "url": "https://bips.dev/361/",
+          "status": "Draft"
+        },
+        {
+          "label": "Joint developer statement on PQ signature prioritisation (3 Dec 2026)",
+          "url": "https://news.bitcoin.com/technology/9-bitcoin-developers-make-joint-statement-prioritizing-quantum-defense/",
+          "status": "Statement"
+        }
+      ],
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "ethereum",
+      "name": "Ethereum",
+      "symbol": "ETH",
+      "rank": 2,
+      "mcap_bn": 194.8,
+      "inclusion": "Top 10 by market cap",
+      "consensus": "Gasper (LMD-GHOST + Casper FFG) proof-of-stake",
+      "summary": "Most developed roadmap. The EF Post-Quantum team (formed Jan 2026) targets core PQ infrastructure around 2029: PQ key registry (I*, EIP-8483), PQ signature precompiles (J*, EIP-8051/8052/8355), PQ attestations with leanVM STARK aggregation (L*, EIP-8530 replaces BLS with XMSS, created 3 Dec 2026), then PQ aggregation and PQ blobs (M*). All EIPs are Draft; multi-client PQ devnets are running.",
+      "headline_proposals": [
+        {
+          "label": "EIP-8530 Post-Quantum Consensus Signatures (XMSS + STARK)",
+          "url": "https://eips.ethereum.org/EIPS/eip-8530",
+          "status": "Draft"
+        },
+        {
+          "label": "EIP-8483 Post-Quantum Material Registration",
+          "url": "https://eips.ethereum.org/EIPS/eip-8483",
+          "status": "Draft"
+        },
+        {
+          "label": "EIP-8051 ML-DSA precompile",
+          "url": "https://eips.ethereum.org/EIPS/eip-8051",
+          "status": "Draft"
+        },
+        {
+          "label": "EIP-8052 Falcon precompile",
+          "url": "https://eips.ethereum.org/EIPS/eip-8052",
+          "status": "Draft"
+        },
+        {
+          "label": "EIP-8355 ML-DSA-44/65/87 precompiles",
+          "url": "https://eips.ethereum.org/EIPS/eip-8355",
+          "status": "Draft"
+        },
+        {
+          "label": "pq.ethereum.org roadmap",
+          "url": "https://pq.ethereum.org/",
+          "status": "Roadmap"
+        }
+      ],
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "bnb",
+      "name": "BNB Chain (BSC)",
+      "symbol": "BNB",
+      "rank": 3,
+      "mcap_bn": 67.5,
+      "inclusion": "Top 10 by market cap",
+      "consensus": "Parlia (PoSA) with BLS fast finality (BEP-126)",
+      "summary": "BEP-713 (Draft, Information) inventories 11 quantum-vulnerable components in 4 phases: Phase 0 PQ verification precompiles (BEP-736: ML-DSA-44 and SLH-DSA-SHA2-128s, Draft), Phase 1 transport (BEP-708 hybrid RLPx key exchange, Draft PR, no hard fork), Phase 2 accounts and validator keys, Phase 3 pairing family (research-gated). BEP-707 is the family-level umbrella.",
+      "headline_proposals": [
+        {
+          "label": "BEP-713 PQC Migration Roadmap for BSC",
+          "url": "https://github.com/bnb-chain/BEPs/pull/713",
+          "status": "Draft (PR)"
+        },
+        {
+          "label": "BEP-736 PQ Signature Verification Precompiles",
+          "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md",
+          "status": "Draft"
+        },
+        {
+          "label": "BEP-708 PQ Hybrid Key Exchange for BSC P2P",
+          "url": "https://github.com/bnb-chain/BEPs/pull/708",
+          "status": "Draft (PR)"
+        },
+        {
+          "label": "BEP-707 PQC Migration Roadmap for BNB Chain",
+          "url": "https://github.com/bnb-chain/BEPs/pull/707",
+          "status": "Draft (PR)"
+        }
+      ],
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "xrpl",
+      "name": "XRP Ledger",
+      "symbol": "XRP",
+      "rank": 4,
+      "mcap_bn": 54.2,
+      "inclusion": "Top 10 by market cap",
+      "consensus": "XRP Ledger Consensus Protocol (UNL validators)",
+      "summary": "A draft standard (XRPL-Standards Discussion #295, no XLS number yet) adds ML-DSA-44 as a 'dilithium' key type across every signing surface behind a 'Quantum' amendment (default No). A draft rippled PR (#8815) opened 3 Dec 2026. A third-party tracker reports the XRPL Foundation's AlphaNet test network running with the amendment enabled; not on mainnet.",
+      "headline_proposals": [
+        {
+          "label": "Post-Quantum Signatures (ML-DSA-44) draft amendment",
+          "url": "https://github.com/XRPLF/XRPL-Standards/discussions/295",
+          "status": "Draft"
+        },
+        {
+          "label": "rippled PR #8815: Dilithium behind the Quantum amendment",
+          "url": "https://github.com/XRPLF/rippled/pull/8815",
+          "status": "Draft PR"
+        }
+      ],
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "solana",
+      "name": "Solana",
+      "symbol": "SOL",
+      "rank": 5,
+      "mcap_bn": 40.5,
+      "inclusion": "Top 10 by market cap; also requested",
+      "consensus": "Alpenglow (BLS12-381 votes) with Proof of History",
+      "summary": "Core developers target PQ asset security on mainnet by 31 Mar 2027 via a recovery-key native program (register backup keys under Falcon-512 / ML-DSA-44 / SLH-DSA), and Quantumglow (hash-based 'Ax' signatures replacing BLS12-381 in consensus) by end of 2027. A PQ prototype cluster has run since Oct 2026 (~18.4k TPS). Opt-in, app-level Winternitz (WOTS) vaults are live on mainnet. No SIMD number found yet for the recovery-key program or Quantumglow.",
+      "headline_proposals": [
+        {
+          "label": "Solana is going post-quantum (Mar 2027 target)",
+          "url": "https://solana.com/news/solana-is-going-post-quantum",
+          "status": "Official plan"
+        },
+        {
+          "label": "Anza: Solana's post-quantum path in the AI era",
+          "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+          "status": "Official plan"
+        },
+        {
+          "label": "SIMD-0579 Keccak-p1600 syscall",
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0579-keccak-p1600-syscall.md",
+          "status": "Idea"
+        },
+        {
+          "label": "Blueshift Winternitz vault (app-level)",
+          "url": "https://github.com/blueshift-gg/solana-winternitz-vault/",
+          "status": "Live (opt-in)"
+        }
+      ],
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "tron",
+      "name": "TRON",
+      "symbol": "TRX",
+      "rank": 6,
+      "mcap_bn": 26.8,
+      "inclusion": "Top 10 by market cap; also requested",
+      "consensus": "Delegated proof-of-stake (27 Super Representatives)",
+      "summary": "TIP-899 (Draft) adds Falcon-512 (FN-DSA-512) and ML-DSA-44 to transactions, SR block production, relay handshakes and the TVM (five precompiles), each gated by its own governance proposal and off by default. Tested on Nile testnet; not enabled on mainnet.",
+      "headline_proposals": [
+        {
+          "label": "TIP-899 Post-Quantum Signature Support",
+          "url": "https://github.com/tronprotocol/tips/issues/899",
+          "status": "Draft"
+        }
+      ],
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "zcash",
+      "name": "Zcash",
+      "symbol": "ZEC",
+      "rank": 7,
+      "mcap_bn": 15.6,
+      "inclusion": "Top 10 by market cap",
+      "consensus": "Proof-of-work (Equihash)",
+      "summary": "Not quantum-safe. Ironwood (ZIP 2005, live since NU6.3 on 28 Jul 2026) makes new shielded notes recoverable by a future, not-yet-deployed recovery protocol: a partial mitigation, not PQ security. Shielded Labs' Epoch researches a PQ shielded pool (STARK vs lattice SNARK decision by end Jan 2027). Zakura's Bonsai (SPHINCS variant for transparent addresses) was announced 3 Dec 2026 with no ZIP. ZIP 2007 is reserved with no text.",
+      "headline_proposals": [
+        {
+          "label": "ZIP 2005 Quantum Recoverability (Ironwood)",
+          "url": "https://zips.z.cash/zip-2005",
+          "status": "Live (recoverability only)"
+        },
+        {
+          "label": "Shielded Labs Epoch",
+          "url": "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/",
+          "status": "Research"
+        },
+        {
+          "label": "ZIP 2007 (reserved, no text)",
+          "url": "https://zips.z.cash/zip-2007",
+          "status": "Reserved"
+        }
+      ],
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "hyperliquid",
+      "name": "Hyperliquid",
+      "symbol": "HYPE",
+      "rank": 8,
+      "mcap_bn": 15.1,
+      "inclusion": "Top 10 by market cap",
+      "consensus": "HyperBFT (HotStuff variant)",
+      "summary": "No public PQ statement, proposal, testnet or code from Hyperliquid Labs or the Hyper Foundation found. HyperCore actions use EIP-712 ECDSA (secp256k1); the consensus signature scheme is undocumented and node software is closed source. A third-party Falcon-based vault (qVAULT) runs on HyperEVM but is not part of the protocol.",
+      "headline_proposals": [
+        {
+          "label": "No public proposal found",
+          "url": null,
+          "status": "-"
+        }
+      ],
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "dogecoin",
+      "name": "Dogecoin",
+      "symbol": "DOGE",
+      "rank": 9,
+      "mcap_bn": 8.8,
+      "inclusion": "Top 10 by market cap",
+      "consensus": "Proof-of-work (Scrypt, merged mining via AuxPoW)",
+      "summary": "Only a draft in the Dogecoin Foundation's libdogecoin repo: Phase 1 publishes Falcon-512 / Dilithium2 / Raccoon-G-44 commitments in OP_RETURN outputs (detectable, not enforced; mainnet examples since Apr 2026); a Phase 2 soft fork with a PQ opcode is unspecified. No proposal in Dogecoin Core.",
+      "headline_proposals": [
+        {
+          "label": "Post-Quantum Signature Commitments (libdogecoin draft)",
+          "url": "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
+          "status": "Draft"
+        }
+      ],
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "monero",
+      "name": "Monero",
+      "symbol": "XMR",
+      "rank": 10,
+      "mcap_bn": 6.6,
+      "inclusion": "Top 10 by market cap",
+      "consensus": "Proof-of-work (RandomX)",
+      "summary": "Not quantum-safe and no PQ signature proposal found. FCMP++ with Carrot addressing (in stressnet testing, no fork date) adds address-conditional forward secrecy but stays on Curve25519-family discrete logs. The Monero Research Lab is researching PQ encryption (Jamtis-PQ, CSIDH).",
+      "headline_proposals": [
+        {
+          "label": "Carrot addressing spec (FCMP++)",
+          "url": "https://github.com/jeffro256/carrot/blob/master/carrot.md",
+          "status": "Pending fork, not PQ"
+        },
+        {
+          "label": "MRL: post-quantum encryption research",
+          "url": "https://github.com/monero-project/research-lab/issues/151",
+          "status": "Research"
+        }
+      ],
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "polygon",
+      "name": "Polygon PoS",
+      "symbol": "POL",
+      "rank": 78,
+      "mcap_bn": 0.73,
+      "inclusion": "Requested (outside top 10; CoinGecko rank 78 on 2026-12-04)",
+      "consensus": "Bor (block production) + Heimdall v2 (CometBFT-based validator layer), checkpoints to Ethereum",
+      "summary": "Native ML-DSA-65 verification precompile is live on Polygon devnet (Bor PR #2516, open; SLH-DSA-SHA2-128s to follow), with Amoy testnet next and mainnet in an upcoming hard fork. Heimdall validator signatures and Ethereum checkpoints move next; a dated PQ roadmap is promised for early 2027. No PIP for PQ found.",
+      "headline_proposals": [
+        {
+          "label": "Polygon PQ readiness post (3 Dec 2026)",
+          "url": "https://polygon.technology/blog/polygon-post-quantum-readiness",
+          "status": "Official plan"
+        },
+        {
+          "label": "Bor PR #2516: ML-DSA-65 and SLH-DSA-SHA2-128s precompiles",
+          "url": "https://github.com/0xPolygon/bor/pull/2516",
+          "status": "Open PR / devnet"
+        }
+      ],
+      "last_checked": "2026-12-04"
+    },
+    {
+      "id": "tempo",
+      "name": "Tempo",
+      "symbol": "-",
+      "rank": null,
+      "mcap_bn": null,
+      "inclusion": "Requested (Stripe/Paradigm payments chain; no CoinGecko rank)",
+      "consensus": "Simplex BFT (Commonware) with BLS12-381 threshold certificates",
+      "summary": "Tempo committed (Dec 2026 blog) to be PQ-secure by end of Q1 2027: Configurable Accounts (key rotation without changing address) on 8 Dec 2026, SLH-DSA signer support in January 2027, PQ symmetric encryption for Zone deposits in January, and PQ consensus with Commonware by end of Q1 2027.",
+      "headline_proposals": [
+        {
+          "label": "Tempo is going post-quantum in Q1 2027",
+          "url": "https://tempo.com/blog/tempo-is-going-post-quantum/",
+          "status": "Official plan"
+        }
+      ],
+      "last_checked": "2026-12-04"
+    }
+  ],
+  "rows": [
+    {
+      "stage": "keygen",
+      "component": "Key pairs, BIP-32 HD derivation, addresses (P2PKH/P2WPKH hash the key; P2PK/P2TR expose it)",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "ripemd160",
+        "sha512"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "BIP-360 P2MR: new output type without key-path spend",
+          "url": "https://bips.dev/360/",
+          "status": "Draft"
+        },
+        {
+          "label": "BIP-361 migration / legacy signature sunset",
+          "url": "https://bips.dev/361/",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "Hashed addresses hide the key until first spend; P2PK and P2TR outputs and reused addresses expose it permanently (long-exposure). BIP-360 mitigates long exposure only.",
+      "sources": [
+        "https://bips.dev/360/",
+        "https://bips.dev/361/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bitcoin",
+      "id": "bitcoin-keygen-0"
+    },
+    {
+      "stage": "signing",
+      "component": "ECDSA (legacy/SegWit v0) and Schnorr BIP-340 (Taproot)",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "schnorr-bip340"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "PQ signature scheme, Script integration and output type: proposals targeted by end Jan 2027",
+          "url": "https://news.bitcoin.com/technology/9-bitcoin-developers-make-joint-statement-prioritizing-quantum-defense/",
+          "status": "Announced"
+        },
+        {
+          "label": "BIP-360 names ML-DSA / SLH-DSA as future candidates (not specified)",
+          "url": "https://bips.dev/360/",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "No PQ signature opcode or BIP exists yet.",
+      "sources": [
+        "https://news.bitcoin.com/technology/9-bitcoin-developers-make-joint-statement-prioritizing-quantum-defense/",
+        "https://groups.google.com/g/bitcoindev",
+        "https://bips.dev/360/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bitcoin",
+      "id": "bitcoin-signing-1"
+    },
+    {
+      "stage": "txhash",
+      "component": "txid / wtxid, sighash",
+      "algorithms": [
+        "sha256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "Double SHA-256; 256-bit output is quantum-adequate.",
+      "sources": [
+        "https://arxiv.org/abs/quant-ph/9605043"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bitcoin",
+      "id": "bitcoin-txhash-2"
+    },
+    {
+      "stage": "p2p",
+      "component": "BIP-324 v2 encrypted transport (ElligatorSwift secp256k1 ECDH + ChaCha20-Poly1305); v1 transport is plaintext",
+      "algorithms": [
+        "ecdh",
+        "aes"
+      ],
+      "vulnerability": "shor",
+      "status": "No solution",
+      "proposals": [
+        {
+          "label": "No public proposal found",
+          "url": null,
+          "status": "-"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "Harvest-now-decrypt-later affects transaction-origin privacy only; block data is public anyway.",
+      "sources": [
+        "https://github.com/bitcoin/bips/blob/master/bip-0324.mediawiki"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bitcoin",
+      "id": "bitcoin-p2p-3"
+    },
+    {
+      "stage": "mempool",
+      "component": "Public key revealed in an unconfirmed spend (short-exposure window)",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "schnorr-bip340"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "BIP-360 explicitly does not cover short-exposure attacks; PQ signatures needed",
+          "url": "https://bips.dev/360/",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://bips.dev/360/",
+        "https://news.bitcoin.com/technology/9-bitcoin-developers-make-joint-statement-prioritizing-quantum-defense/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bitcoin",
+      "id": "bitcoin-mempool-4"
+    },
+    {
+      "stage": "proposal",
+      "component": "Mining: block header proof-of-work",
+      "algorithms": [
+        "pow-hash"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "Blocks are not signed; Grover offers only a theoretical quadratic mining speed-up.",
+      "sources": [
+        "https://arxiv.org/abs/quant-ph/9605043"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bitcoin",
+      "id": "bitcoin-proposal-5"
+    },
+    {
+      "stage": "consensus",
+      "component": "Most-work chain rule",
+      "algorithms": [],
+      "vulnerability": "none",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "No validator signatures or votes.",
+      "sources": [
+        "https://arxiv.org/abs/quant-ph/9605043"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bitcoin",
+      "id": "bitcoin-consensus-6"
+    },
+    {
+      "stage": "finality",
+      "component": "Probabilistic finality via cumulative work",
+      "algorithms": [
+        "pow-hash"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://arxiv.org/abs/quant-ph/9605043"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bitcoin",
+      "id": "bitcoin-finality-7"
+    },
+    {
+      "stage": "state",
+      "component": "Transaction Merkle root (SHA-256d); Taproot script trees (tagged SHA-256)",
+      "algorithms": [
+        "sha256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bitcoin",
+      "id": "bitcoin-state-8"
+    },
+    {
+      "stage": "bridges",
+      "component": "SPV proofs (header chain + Merkle branch)",
+      "algorithms": [
+        "sha256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "Bridges and L2s that custody BTC under ECDSA/Schnorr keys inherit the signing exposure above.",
+      "sources": [
+        "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bitcoin",
+      "id": "bitcoin-bridges-9"
+    },
+    {
+      "stage": "keygen",
+      "component": "EOA secp256k1 keys; address = last 20 bytes of Keccak-256(pubkey)",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "keccak256"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "Migration via account abstraction + PQ verification precompiles (J*)",
+          "url": "https://pq.ethereum.org/",
+          "status": "Roadmap"
+        },
+        {
+          "label": "EIP-8051 ML-DSA precompile",
+          "url": "https://eips.ethereum.org/EIPS/eip-8051",
+          "status": "Draft"
+        },
+        {
+          "label": "EIP-8052 Falcon precompile",
+          "url": "https://eips.ethereum.org/EIPS/eip-8052",
+          "status": "Draft"
+        },
+        {
+          "label": "EIP-8355 ML-DSA precompiles",
+          "url": "https://eips.ethereum.org/EIPS/eip-8355",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "The public key is recoverable from any signature, so every account that has sent a transaction is long-exposed.",
+      "sources": [
+        "https://pq.ethereum.org/",
+        "https://eips.ethereum.org/EIPS/eip-8051",
+        "https://eips.ethereum.org/EIPS/eip-8052",
+        "https://eips.ethereum.org/EIPS/eip-8355"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "ethereum",
+      "id": "ethereum-keygen-10"
+    },
+    {
+      "stage": "signing",
+      "component": "ECDSA transaction signatures (incl. EIP-7702 authorisations)",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "PQ signature precompiles (J*), then native PQ transactions (longer term)",
+          "url": "https://pq.ethereum.org/",
+          "status": "Roadmap"
+        },
+        {
+          "label": "EIP-8051 / EIP-8052 / EIP-8355",
+          "url": "https://eips.ethereum.org/EIPS/eip-8355",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://pq.ethereum.org/",
+        "https://ethereum.org/roadmap/security/quantum-resistance/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "ethereum",
+      "id": "ethereum-signing-11"
+    },
+    {
+      "stage": "txhash",
+      "component": "Transaction hash, signing digest",
+      "algorithms": [
+        "keccak256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://arxiv.org/abs/quant-ph/9605043"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "ethereum",
+      "id": "ethereum-txhash-12"
+    },
+    {
+      "stage": "p2p",
+      "component": "Execution layer devp2p: RLPx (secp256k1 ECIES/ECDH, AES-CTR), discv4/discv5 node records",
+      "algorithms": [
+        "ecdh",
+        "ecdsa-secp256k1",
+        "aes"
+      ],
+      "vulnerability": "shor",
+      "status": "No solution",
+      "proposals": [
+        {
+          "label": "No public proposal found",
+          "url": null,
+          "status": "-"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "No public EIP for PQ RLPx or discovery found at last check (BNB Chain's BEP-708 targets the same RLPx stack).",
+      "sources": [
+        "https://github.com/ethereum/devp2p/blob/master/rlpx.md"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "ethereum",
+      "id": "ethereum-p2p-13"
+    },
+    {
+      "stage": "p2p",
+      "component": "Consensus layer libp2p: Noise XX handshake (X25519) with secp256k1 peer identity; gossipsub",
+      "algorithms": [
+        "ecdh",
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "No solution",
+      "proposals": [
+        {
+          "label": "No public proposal found",
+          "url": null,
+          "status": "-"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/libp2p/specs/blob/master/noise/README.md"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "ethereum",
+      "id": "ethereum-p2p-14"
+    },
+    {
+      "stage": "mempool",
+      "component": "Signed transactions gossiped before inclusion",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "Account-abstraction migration with PQ precompiles",
+          "url": "https://pq.ethereum.org/",
+          "status": "Roadmap"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://pq.ethereum.org/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "ethereum",
+      "id": "ethereum-mempool-15"
+    },
+    {
+      "stage": "proposal",
+      "component": "Proposer signs beacon block and RANDAO reveal (BLS12-381)",
+      "algorithms": [
+        "bls12-381"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "EIP-8530: replace BLS with XMSS for consensus signatures",
+          "url": "https://eips.ethereum.org/EIPS/eip-8530",
+          "status": "Draft"
+        },
+        {
+          "label": "EIP-8483: pre-fork PQ key registration (leanXMSS proof of possession)",
+          "url": "https://eips.ethereum.org/EIPS/eip-8483",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://eips.ethereum.org/EIPS/eip-8530",
+        "https://eips.ethereum.org/EIPS/eip-8483"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "ethereum",
+      "id": "ethereum-proposal-16"
+    },
+    {
+      "stage": "consensus",
+      "component": "Attestations and sync committee: BLS aggregate signatures",
+      "algorithms": [
+        "bls12-381"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "EIP-8530: XMSS + STARK proofs replace aggregate signatures",
+          "url": "https://eips.ethereum.org/EIPS/eip-8530",
+          "status": "Draft"
+        },
+        {
+          "label": "Lean Consensus PQ devnets (leanSig, leanMultisig)",
+          "url": "https://leanroadmap.org/",
+          "status": "Devnet"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "Weekly multi-client PQ interop devnets; leanVM aggregation in development.",
+      "sources": [
+        "https://eips.ethereum.org/EIPS/eip-8530",
+        "https://leanroadmap.org/",
+        "https://ethereum.org/roadmap/security/quantum-resistance/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "ethereum",
+      "id": "ethereum-consensus-17"
+    },
+    {
+      "stage": "finality",
+      "component": "Casper FFG checkpoints justified by BLS-aggregated attestations",
+      "algorithms": [
+        "bls12-381"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "EIP-8530 (L* milestone: PQ attestations, real-time CL proofs)",
+          "url": "https://eips.ethereum.org/EIPS/eip-8530",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://eips.ethereum.org/EIPS/eip-8530",
+        "https://pq.ethereum.org/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "ethereum",
+      "id": "ethereum-finality-18"
+    },
+    {
+      "stage": "state",
+      "component": "Merkle-Patricia trie (Keccak-256); beacon state SSZ hash_tree_root (SHA-256)",
+      "algorithms": [
+        "keccak256",
+        "sha256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/ethereum/consensus-specs"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "ethereum",
+      "id": "ethereum-state-19"
+    },
+    {
+      "stage": "state",
+      "component": "Blob commitments: KZG over BLS12-381 (EIP-4844)",
+      "algorithms": [
+        "kzg"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "PQ blobs (M* milestone); no EIP yet",
+          "url": "https://pq.ethereum.org/",
+          "status": "Roadmap"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://eips.ethereum.org/EIPS/eip-4844",
+        "https://pq.ethereum.org/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "ethereum",
+      "id": "ethereum-state-20"
+    },
+    {
+      "stage": "bridges",
+      "component": "BN254 and BLS12-381 precompiles (EIP-2537), pairing-based ZK verifiers, sync-committee light clients",
+      "algorithms": [
+        "bn254",
+        "pairing-snark",
+        "bls12-381"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "STARK-based aggregation (leanVM) and PQ precompiles",
+          "url": "https://ethereum.org/roadmap/security/quantum-resistance/",
+          "status": "Research"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "Rollups and bridges verifying Groth16/PLONK proofs on L1 need their own migration.",
+      "sources": [
+        "https://eips.ethereum.org/EIPS/eip-2537",
+        "https://ethereum.org/roadmap/security/quantum-resistance/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "ethereum",
+      "id": "ethereum-bridges-21"
+    },
+    {
+      "stage": "keygen",
+      "component": "secp256k1 accounts; Keccak-256 addresses",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "keccak256"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "BEP-736 precompiles (0x101 ML-DSA-44, 0x102 SLH-DSA) for smart-account migration",
+          "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md",
+          "status": "Draft"
+        },
+        {
+          "label": "BEP-713 Phase 2 address-preserving key binding",
+          "url": "https://github.com/bnb-chain/BEPs/pull/713",
+          "status": "Not started"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/bnb-chain/BEPs/pull/713",
+        "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bnb",
+      "id": "bnb-keygen-22"
+    },
+    {
+      "stage": "signing",
+      "component": "ECDSA transaction signatures",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "BEP-736 (Phase 0) via ERC-4337 smart accounts",
+          "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md",
+          "status": "Draft"
+        },
+        {
+          "label": "BEP-713 Phase 2 PQ transaction type",
+          "url": "https://github.com/bnb-chain/BEPs/pull/713",
+          "status": "Not started"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/bnb-chain/BEPs/pull/713",
+        "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bnb",
+      "id": "bnb-signing-23"
+    },
+    {
+      "stage": "txhash",
+      "component": "Transaction hashes",
+      "algorithms": [
+        "keccak256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "BEP-713: hashing, data structures and proofs survive (Grover only).",
+      "sources": [
+        "https://github.com/bnb-chain/BEPs/pull/713"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bnb",
+      "id": "bnb-txhash-24"
+    },
+    {
+      "stage": "p2p",
+      "component": "RLPx session key agreement (secp256k1 ECDH)",
+      "algorithms": [
+        "ecdh"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "BEP-708 RLPx v5 hybrid key exchange",
+          "url": "https://github.com/bnb-chain/BEPs/pull/708",
+          "status": "Draft (PR)"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "BEP-713 rates this highest priority because recorded traffic is decryptable later.",
+      "sources": [
+        "https://github.com/bnb-chain/BEPs/pull/708",
+        "https://github.com/bnb-chain/BEPs/pull/713"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bnb",
+      "id": "bnb-p2p-25"
+    },
+    {
+      "stage": "p2p",
+      "component": "discv4/discv5 ENR signing, enode identity, operator TLS",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "ecdh"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "BEP-713 Phase 1/2 companion BEPs (TBD)",
+          "url": "https://github.com/bnb-chain/BEPs/pull/713",
+          "status": "Not started"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/bnb-chain/BEPs/pull/713"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bnb",
+      "id": "bnb-p2p-26"
+    },
+    {
+      "stage": "mempool",
+      "component": "Signed transactions gossiped before inclusion",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "BEP-736",
+          "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bnb",
+      "id": "bnb-mempool-27"
+    },
+    {
+      "stage": "proposal",
+      "component": "Parlia validators seal blocks with secp256k1 signatures; node identity keys",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "BEP-713 Phase 2: validator vote and node identity keys (TBD)",
+          "url": "https://github.com/bnb-chain/BEPs/pull/713",
+          "status": "Not started"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/bnb-chain/BEPs/pull/713"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bnb",
+      "id": "bnb-proposal-28"
+    },
+    {
+      "stage": "consensus",
+      "component": "Validator votes (BLS12-381)",
+      "algorithms": [
+        "bls12-381"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "BEP-713 Phase 2/3 (TBD)",
+          "url": "https://github.com/bnb-chain/BEPs/pull/713",
+          "status": "Not started"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/bnb-chain/BEPs/pull/713",
+        "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP126.md"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bnb",
+      "id": "bnb-consensus-29"
+    },
+    {
+      "stage": "finality",
+      "component": "Fast finality: BLS aggregate vote attestations (BEP-126)",
+      "algorithms": [
+        "bls12-381"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "BEP-713 Phase 3: PQ fast-finality aggregation (research-gated)",
+          "url": "https://github.com/bnb-chain/BEPs/pull/713",
+          "status": "Research-gated"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "BEP-713 calls PQ aggregation within the sub-second vote deadline an open industry problem.",
+      "sources": [
+        "https://github.com/bnb-chain/BEPs/pull/713",
+        "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP126.md"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bnb",
+      "id": "bnb-finality-30"
+    },
+    {
+      "stage": "state",
+      "component": "Merkle-Patricia trie, block hashes (Keccak-256)",
+      "algorithms": [
+        "keccak256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/bnb-chain/BEPs/pull/713"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bnb",
+      "id": "bnb-state-31"
+    },
+    {
+      "stage": "state",
+      "component": "Blob commitments: KZG (BEP-336)",
+      "algorithms": [
+        "kzg"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "BEP-713 Phase 3: hash-based blob/DA commitments (TBD)",
+          "url": "https://github.com/bnb-chain/BEPs/pull/713",
+          "status": "Not started"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-336.md",
+        "https://github.com/bnb-chain/BEPs/pull/713"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bnb",
+      "id": "bnb-state-32"
+    },
+    {
+      "stage": "bridges",
+      "component": "BN254 and BLS12-381 precompiles; cross-chain light client (Ed25519 + BLS, BEP-221)",
+      "algorithms": [
+        "bn254",
+        "bls12-381",
+        "ed25519"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "BEP-713 Phase 3: pairing precompile succession, cross-chain verification successor (TBD)",
+          "url": "https://github.com/bnb-chain/BEPs/pull/713",
+          "status": "Not started"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/bnb-chain/BEPs/pull/713"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "bnb",
+      "id": "bnb-bridges-33"
+    },
+    {
+      "stage": "keygen",
+      "component": "secp256k1 (default) or Ed25519 keys; account ID = RIPEMD-160(SHA-256(pubkey))",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "ed25519",
+        "ripemd160"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "New KeyType 'dilithium' (ML-DSA-44)",
+          "url": "https://github.com/XRPLF/XRPL-Standards/discussions/295",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/XRPLF/XRPL-Standards/discussions/295"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "xrpl",
+      "id": "xrpl-keygen-34"
+    },
+    {
+      "stage": "signing",
+      "component": "Transaction, multisign, batch and payment-channel signatures",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "ed25519"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "ML-DSA-44 behind the Quantum amendment",
+          "url": "https://github.com/XRPLF/XRPL-Standards/discussions/295",
+          "status": "Draft"
+        },
+        {
+          "label": "rippled PR #8815",
+          "url": "https://github.com/XRPLF/rippled/pull/8815",
+          "status": "Draft PR"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "AlphaNet test network reported running ML-DSA keys (not mainnet).",
+      "sources": [
+        "https://github.com/XRPLF/XRPL-Standards/discussions/295",
+        "https://github.com/XRPLF/rippled/pull/8815",
+        "https://cryptoquantum.info/chain/xrp"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "xrpl",
+      "id": "xrpl-signing-35"
+    },
+    {
+      "stage": "txhash",
+      "component": "Transaction and ledger object hashes (SHA-512Half)",
+      "algorithms": [
+        "sha512"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://xrpl.org/docs/references/protocol/data-types/basic-data-types"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "xrpl",
+      "id": "xrpl-txhash-36"
+    },
+    {
+      "stage": "p2p",
+      "component": "Peer handshake session signatures and node identity keys (secp256k1) over TLS",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "ecdh"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "Draft covers peer handshakes and node identities",
+          "url": "https://github.com/XRPLF/XRPL-Standards/discussions/295",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "The draft addresses handshake signatures; it does not describe a PQ key exchange for the TLS layer.",
+      "sources": [
+        "https://github.com/XRPLF/XRPL-Standards/discussions/295"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "xrpl",
+      "id": "xrpl-p2p-37"
+    },
+    {
+      "stage": "mempool",
+      "component": "Queued transactions (public key in signed tx)",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "ed25519"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "ML-DSA-44 key type",
+          "url": "https://github.com/XRPLF/XRPL-Standards/discussions/295",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/XRPLF/XRPL-Standards/discussions/295"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "xrpl",
+      "id": "xrpl-mempool-38"
+    },
+    {
+      "stage": "proposal",
+      "component": "Validator consensus proposals (secp256k1)",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "Draft covers proposals",
+          "url": "https://github.com/XRPLF/XRPL-Standards/discussions/295",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/XRPLF/XRPL-Standards/discussions/295"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "xrpl",
+      "id": "xrpl-proposal-39"
+    },
+    {
+      "stage": "consensus",
+      "component": "Validations, validator manifests, UNL publisher signatures",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "Draft covers validations, manifests and UNL signatures",
+          "url": "https://github.com/XRPLF/XRPL-Standards/discussions/295",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/XRPLF/XRPL-Standards/discussions/295"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "xrpl",
+      "id": "xrpl-consensus-40"
+    },
+    {
+      "stage": "finality",
+      "component": "Ledger validated by a supermajority of trusted validators",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "Same draft amendment",
+          "url": "https://github.com/XRPLF/XRPL-Standards/discussions/295",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/XRPLF/XRPL-Standards/discussions/295"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "xrpl",
+      "id": "xrpl-finality-41"
+    },
+    {
+      "stage": "state",
+      "component": "SHAMap state tree (SHA-512Half)",
+      "algorithms": [
+        "sha512"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://xrpl.org/docs/references/protocol/data-types/basic-data-types"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "xrpl",
+      "id": "xrpl-state-42"
+    },
+    {
+      "stage": "keygen",
+      "component": "Ed25519 keys; the address IS the public key",
+      "algorithms": [
+        "ed25519",
+        "sha512"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "Recovery-key native program (Falcon-512 / ML-DSA-44 / SLH-DSA backup keys), target Q1 2027; no SIMD number found",
+          "url": "https://solana.com/news/solana-is-going-post-quantum",
+          "status": "Official plan"
+        },
+        {
+          "label": "Ed25519-PoKoS: proof of seed ownership usable after a curve break",
+          "url": "https://solana.com/news/solana-is-going-post-quantum",
+          "status": "Research"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [
+        {
+          "label": "Winternitz vault / Winterwallet (opt-in program on mainnet)",
+          "url": "https://github.com/blueshift-gg/solana-winternitz-vault/",
+          "status": "Live"
+        }
+      ],
+      "notes": "Every Solana account is permanently long-exposed because the address is the Ed25519 public key.",
+      "sources": [
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "solana",
+      "id": "solana-keygen-43"
+    },
+    {
+      "stage": "signing",
+      "component": "Ed25519 transaction signatures",
+      "algorithms": [
+        "ed25519"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "Recovery keys + PQ signatures; Falcon-512 used in the prototype cluster",
+          "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+          "status": "Prototype"
+        },
+        {
+          "label": "Transaction v1 (4,096-byte limit) live to fit PQ signatures",
+          "url": "https://solana.com/news/solana-is-going-post-quantum",
+          "status": "Live"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [
+        {
+          "label": "Winternitz vault (opt-in)",
+          "url": "https://github.com/blueshift-gg/solana-winternitz-vault/",
+          "status": "Live"
+        }
+      ],
+      "notes": "",
+      "sources": [
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "solana",
+      "id": "solana-signing-44"
+    },
+    {
+      "stage": "txhash",
+      "component": "Transaction ID = first signature; PoH SHA-256 hash chain",
+      "algorithms": [
+        "ed25519",
+        "sha256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "The txid is an Ed25519 signature used only as an identifier.",
+      "sources": [
+        "https://solana.com/news/solana-is-going-post-quantum"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "solana",
+      "id": "solana-txhash-45"
+    },
+    {
+      "stage": "p2p",
+      "component": "QUIC / TLS 1.3 (ECDHE) with Ed25519 node certificates; Ed25519-signed gossip",
+      "algorithms": [
+        "ecdh",
+        "ed25519"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "Prototype cluster uses Falcon-512 for gossip",
+          "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+          "status": "Prototype"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "solana",
+      "id": "solana-p2p-46"
+    },
+    {
+      "stage": "mempool",
+      "component": "No mempool: transactions forwarded to upcoming leaders (signatures visible in flight)",
+      "algorithms": [
+        "ed25519"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "Recovery-key program",
+          "url": "https://solana.com/news/solana-is-going-post-quantum",
+          "status": "Official plan"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://solana.com/news/solana-is-going-post-quantum"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "solana",
+      "id": "solana-mempool-47"
+    },
+    {
+      "stage": "proposal",
+      "component": "Leader signs block shreds (Merkle root, Ed25519)",
+      "algorithms": [
+        "ed25519"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "Prototype uses Falcon-512 for block propagation",
+          "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+          "status": "Prototype"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "solana",
+      "id": "solana-proposal-48"
+    },
+    {
+      "stage": "consensus",
+      "component": "Alpenglow votes aggregated with BLS12-381",
+      "algorithms": [
+        "bls12-381"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "Quantumglow: hash-based 'Ax' (XMSS family) votes, target end of 2027",
+          "url": "https://solana.com/news/solana-is-going-post-quantum",
+          "status": "Official plan"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "solana",
+      "id": "solana-consensus-49"
+    },
+    {
+      "stage": "finality",
+      "component": "Alpenglow certificates (BLS aggregate)",
+      "algorithms": [
+        "bls12-381"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "Quantumglow",
+          "url": "https://solana.com/news/solana-is-going-post-quantum",
+          "status": "Official plan"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://solana.com/news/solana-is-going-post-quantum"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "solana",
+      "id": "solana-finality-50"
+    },
+    {
+      "stage": "state",
+      "component": "Accounts lattice hash (BLAKE3), bank hash, Merkle shreds (SHA-256)",
+      "algorithms": [
+        "blake",
+        "sha256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0215-accounts-lattice-hash.md"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "solana",
+      "id": "solana-state-51"
+    },
+    {
+      "stage": "bridges",
+      "component": "On-chain verifiers: Ed25519 / secp256k1 programs, alt_bn128 syscalls (Groth16)",
+      "algorithms": [
+        "ed25519",
+        "ecdsa-secp256k1",
+        "bn254"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "SIMD-0579 Keccak-p1600 syscall to cut the cost of on-chain PQ verifiers",
+          "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0579-keccak-p1600-syscall.md",
+          "status": "Idea"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "Programs that verify signatures themselves (e.g. bridges) need their own upgrade path (Anza).",
+      "sources": [
+        "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0579-keccak-p1600-syscall.md",
+        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "solana",
+      "id": "solana-bridges-52"
+    },
+    {
+      "stage": "keygen",
+      "component": "secp256k1 keys; address = 0x41 || Keccak-256(pubkey)[12..32]",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "keccak256"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "TIP-899: PQ addresses keep the same derivation rule",
+          "url": "https://github.com/tronprotocol/tips/issues/899",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/tronprotocol/tips/issues/899"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "tron",
+      "id": "tron-keygen-53"
+    },
+    {
+      "stage": "signing",
+      "component": "ECDSA transaction signatures",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "TIP-899: FN-DSA-512 / ML-DSA-44 via PQAuthSig",
+          "url": "https://github.com/tronprotocol/tips/issues/899",
+          "status": "Draft"
+        },
+        {
+          "label": "Nile testnet trial",
+          "url": "https://medium.com/tronnetwork/trying-tron-post-quantum-pq-signatures-on-the-testnet-cbf0d4770e1f",
+          "status": "Testnet"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/tronprotocol/tips/issues/899",
+        "https://medium.com/tronnetwork/trying-tron-post-quantum-pq-signatures-on-the-testnet-cbf0d4770e1f"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "tron",
+      "id": "tron-signing-54"
+    },
+    {
+      "stage": "txhash",
+      "component": "Transaction ID (SHA-256 of raw_data)",
+      "algorithms": [
+        "sha256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://developers.tron.network/docs/tron-protocol-transaction"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "tron",
+      "id": "tron-txhash-55"
+    },
+    {
+      "stage": "p2p",
+      "component": "Node relay HelloMessage handshake signatures (secp256k1)",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "TIP-899 adds PQAuthSig to HelloMessage",
+          "url": "https://github.com/tronprotocol/tips/issues/899",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/tronprotocol/tips/issues/899"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "tron",
+      "id": "tron-p2p-56"
+    },
+    {
+      "stage": "mempool",
+      "component": "Pending transactions (signature reveals the public key)",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "TIP-899",
+          "url": "https://github.com/tronprotocol/tips/issues/899",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/tronprotocol/tips/issues/899"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "tron",
+      "id": "tron-mempool-57"
+    },
+    {
+      "stage": "proposal",
+      "component": "Super Representative block header signatures",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "TIP-899 adds PQAuthSig to BlockHeader",
+          "url": "https://github.com/tronprotocol/tips/issues/899",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/tronprotocol/tips/issues/899"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "tron",
+      "id": "tron-proposal-58"
+    },
+    {
+      "stage": "consensus",
+      "component": "DPoS: SRs confirm by building on signed blocks",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "TIP-899 (SR block production)",
+          "url": "https://github.com/tronprotocol/tips/issues/899",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/tronprotocol/tips/issues/899"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "tron",
+      "id": "tron-consensus-59"
+    },
+    {
+      "stage": "finality",
+      "component": "Block solidified once enough SRs build on it",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "TIP-899",
+          "url": "https://github.com/tronprotocol/tips/issues/899",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/tronprotocol/tips/issues/899"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "tron",
+      "id": "tron-finality-60"
+    },
+    {
+      "stage": "state",
+      "component": "Transaction Merkle root / block hash (SHA-256)",
+      "algorithms": [
+        "sha256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://developers.tron.network/docs/tron-protocol-transaction"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "tron",
+      "id": "tron-state-61"
+    },
+    {
+      "stage": "bridges",
+      "component": "TVM ecrecover, ValidateMultiSign, BatchValidateSign precompiles",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "TIP-899: five new TVM PQ precompiles",
+          "url": "https://github.com/tronprotocol/tips/issues/899",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/tronprotocol/tips/issues/899"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "tron",
+      "id": "tron-bridges-62"
+    },
+    {
+      "stage": "keygen",
+      "component": "Transparent: secp256k1 + HASH160 addresses",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "ripemd160"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "ZIP 2007 Quantum Recoverability for a subset of transparent addresses (number reserved, no text)",
+          "url": "https://zips.z.cash/zip-2007",
+          "status": "Reserved"
+        },
+        {
+          "label": "Bonsai (ZPQ-SHA2-160, SPHINCS variant) announced 3 Dec 2026; no ZIP",
+          "url": "https://zec.guide/is-zcash-quantum-safe",
+          "status": "Research"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://zec.guide/is-zcash-quantum-safe",
+        "https://zips.z.cash/zip-2007"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "zcash",
+      "id": "zcash-keygen-63"
+    },
+    {
+      "stage": "keygen",
+      "component": "Shielded keys and addresses: Sapling (Jubjub), Orchard (Pallas)",
+      "algorithms": [
+        "redjubjub",
+        "ecdh"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "Epoch PQ shielded pool",
+          "url": "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/",
+          "status": "Research"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [
+        {
+          "label": "Ironwood quantum-recoverable notes (ZIP 2005)",
+          "url": "https://zips.z.cash/zip-2005",
+          "status": "Live"
+        }
+      ],
+      "notes": "",
+      "sources": [
+        "https://zips.z.cash/zip-2005",
+        "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "zcash",
+      "id": "zcash-keygen-64"
+    },
+    {
+      "stage": "signing",
+      "component": "Transparent ECDSA; shielded RedJubjub / RedPallas spend-auth and binding signatures",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "redjubjub"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "Epoch",
+          "url": "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/",
+          "status": "Research"
+        },
+        {
+          "label": "Bonsai (transparent only)",
+          "url": "https://zec.guide/is-zcash-quantum-safe",
+          "status": "Research"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://zips.z.cash/zip-2005",
+        "https://zec.guide/is-zcash-quantum-safe"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "zcash",
+      "id": "zcash-signing-65"
+    },
+    {
+      "stage": "signing",
+      "component": "Shielded proofs: Groth16 (BLS12-381, Sapling), Halo 2 (Pallas/Vesta, Orchard)",
+      "algorithms": [
+        "pairing-snark"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "Epoch: hash-based STARK or lattice SNARK (decision by end Jan 2027)",
+          "url": "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/",
+          "status": "Research"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [
+        {
+          "label": "ZIP 209 pool turnstile caps counterfeit outflow",
+          "url": "https://zips.z.cash/zip-0209",
+          "status": "Live"
+        }
+      ],
+      "notes": "Forged proofs could create hidden coins; outflow is capped by the ZIP 209 turnstile.",
+      "sources": [
+        "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/",
+        "https://zips.z.cash/zip-0209"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "zcash",
+      "id": "zcash-signing-66"
+    },
+    {
+      "stage": "txhash",
+      "component": "Transaction ID / sighash (BLAKE2b, ZIP 244)",
+      "algorithms": [
+        "blake"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://zips.z.cash/zip-0244"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "zcash",
+      "id": "zcash-txhash-67"
+    },
+    {
+      "stage": "mempool",
+      "component": "Note encryption to recipients (ECDH on Jubjub/Pallas + ChaCha20-Poly1305)",
+      "algorithms": [
+        "ecdh"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "Epoch",
+          "url": "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/",
+          "status": "Research"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "A quantum attacker who also knows the receiver address could decrypt note contents (harvest now, decrypt later); the spend graph stays hidden.",
+      "sources": [
+        "https://zec.guide/is-zcash-quantum-safe",
+        "https://zips.z.cash/zip-2005"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "zcash",
+      "id": "zcash-mempool-68"
+    },
+    {
+      "stage": "proposal",
+      "component": "Mining (Equihash, BLAKE2b)",
+      "algorithms": [
+        "pow-hash"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://zips.z.cash/protocol/protocol.pdf"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "zcash",
+      "id": "zcash-proposal-69"
+    },
+    {
+      "stage": "consensus",
+      "component": "Most-work chain rule",
+      "algorithms": [],
+      "vulnerability": "none",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://zips.z.cash/protocol/protocol.pdf"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "zcash",
+      "id": "zcash-consensus-70"
+    },
+    {
+      "stage": "finality",
+      "component": "Probabilistic (cumulative work)",
+      "algorithms": [
+        "pow-hash"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://zips.z.cash/protocol/protocol.pdf"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "zcash",
+      "id": "zcash-finality-71"
+    },
+    {
+      "stage": "state",
+      "component": "Note commitment trees: Sapling Pedersen hash, Orchard Sinsemilla (DL-based); Poseidon nullifiers",
+      "algorithms": [
+        "pedersen",
+        "poseidon"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "Epoch",
+          "url": "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/",
+          "status": "Research"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "Collision resistance of the Pedersen/Sinsemilla hashes relies on discrete log.",
+      "sources": [
+        "https://zips.z.cash/protocol/protocol.pdf",
+        "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "zcash",
+      "id": "zcash-state-72"
+    },
+    {
+      "stage": "state",
+      "component": "Block header Merkle root (SHA-256d)",
+      "algorithms": [
+        "sha256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://zips.z.cash/protocol/protocol.pdf"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "zcash",
+      "id": "zcash-state-73"
+    },
+    {
+      "stage": "keygen",
+      "component": "Ethereum-style secp256k1 keys shared by HyperCore and HyperEVM",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "keccak256"
+      ],
+      "vulnerability": "shor",
+      "status": "No solution",
+      "proposals": [
+        {
+          "label": "No public proposal found",
+          "url": null,
+          "status": "-"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [
+        {
+          "label": "Third-party qVAULT (Falcon) on HyperEVM, not protocol-level",
+          "url": "https://cryptoquantum.info/chain/hype",
+          "status": "Live (third party)"
+        }
+      ],
+      "notes": "",
+      "sources": [
+        "https://cryptoquantum.info/chain/hype",
+        "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "hyperliquid",
+      "id": "hyperliquid-keygen-74"
+    },
+    {
+      "stage": "signing",
+      "component": "HyperCore actions (EIP-712 ECDSA) and HyperEVM transactions; agent/API wallets",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "No solution",
+      "proposals": [
+        {
+          "label": "No public proposal found",
+          "url": null,
+          "status": "-"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://cryptoquantum.info/chain/hype"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "hyperliquid",
+      "id": "hyperliquid-signing-75"
+    },
+    {
+      "stage": "txhash",
+      "component": "HyperEVM transaction hashes (Keccak-256)",
+      "algorithms": [
+        "keccak256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://cryptoquantum.info/chain/hype"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "hyperliquid",
+      "id": "hyperliquid-txhash-76"
+    },
+    {
+      "stage": "p2p",
+      "component": "Validator / node networking",
+      "algorithms": [],
+      "vulnerability": "unknown",
+      "status": "Unknown",
+      "proposals": [
+        {
+          "label": "No public proposal found",
+          "url": null,
+          "status": "-"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "Closed-source node; transport cryptography not documented.",
+      "sources": [
+        "https://cryptoquantum.info/chain/hype"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "hyperliquid",
+      "id": "hyperliquid-p2p-77"
+    },
+    {
+      "stage": "mempool",
+      "component": "Signed actions in flight (public key recoverable)",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "No solution",
+      "proposals": [
+        {
+          "label": "No public proposal found",
+          "url": null,
+          "status": "-"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://cryptoquantum.info/chain/hype"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "hyperliquid",
+      "id": "hyperliquid-mempool-78"
+    },
+    {
+      "stage": "proposal",
+      "component": "HyperBFT block proposals (validator hot signer)",
+      "algorithms": [],
+      "vulnerability": "unknown",
+      "status": "Unknown",
+      "proposals": [
+        {
+          "label": "No public proposal found",
+          "url": null,
+          "status": "-"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "Signature scheme undocumented.",
+      "sources": [
+        "https://cryptoquantum.info/chain/hype",
+        "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "hyperliquid",
+      "id": "hyperliquid-proposal-79"
+    },
+    {
+      "stage": "consensus",
+      "component": "HyperBFT quorum signatures",
+      "algorithms": [],
+      "vulnerability": "unknown",
+      "status": "Unknown",
+      "proposals": [
+        {
+          "label": "No public proposal found",
+          "url": null,
+          "status": "-"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://cryptoquantum.info/chain/hype"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "hyperliquid",
+      "id": "hyperliquid-consensus-80"
+    },
+    {
+      "stage": "finality",
+      "component": "HyperBFT quorum certificates",
+      "algorithms": [],
+      "vulnerability": "unknown",
+      "status": "Unknown",
+      "proposals": [
+        {
+          "label": "No public proposal found",
+          "url": null,
+          "status": "-"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://cryptoquantum.info/chain/hype"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "hyperliquid",
+      "id": "hyperliquid-finality-81"
+    },
+    {
+      "stage": "bridges",
+      "component": "Arbitrum bridge validator signatures (ecrecover)",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "No solution",
+      "proposals": [
+        {
+          "label": "No public proposal found",
+          "url": null,
+          "status": "-"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://cryptoquantum.info/chain/hype"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "hyperliquid",
+      "id": "hyperliquid-bridges-82"
+    },
+    {
+      "stage": "keygen",
+      "component": "secp256k1 keys; P2PKH/P2SH (hashed) and P2PK/bare multisig (exposed) outputs",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "ripemd160"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "PQ Signature Commitments draft (Phase 2 soft fork unspecified)",
+          "url": "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [
+        {
+          "label": "Phase 1 OP_RETURN PQ commitments (not consensus-enforced)",
+          "url": "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
+          "status": "Mainnet data only"
+        }
+      ],
+      "notes": "",
+      "sources": [
+        "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/",
+        "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "dogecoin",
+      "id": "dogecoin-keygen-83"
+    },
+    {
+      "stage": "signing",
+      "component": "ECDSA (no SegWit, no Taproot)",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "PQ Signature Commitments draft",
+          "url": "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "Phase 1 gives detectability, not enforcement.",
+      "sources": [
+        "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/",
+        "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "dogecoin",
+      "id": "dogecoin-signing-84"
+    },
+    {
+      "stage": "txhash",
+      "component": "txid (SHA-256d)",
+      "algorithms": [
+        "sha256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "dogecoin",
+      "id": "dogecoin-txhash-85"
+    },
+    {
+      "stage": "mempool",
+      "component": "Public key revealed in an unconfirmed spend",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "PQ Signature Commitments draft",
+          "url": "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
+          "status": "Draft"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "dogecoin",
+      "id": "dogecoin-mempool-86"
+    },
+    {
+      "stage": "proposal",
+      "component": "Mining: Scrypt PoW, AuxPoW merged mining",
+      "algorithms": [
+        "pow-hash"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/dogecoin/dogecoin/blob/master/src/primitives/pureheader.cpp",
+        "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "dogecoin",
+      "id": "dogecoin-proposal-87"
+    },
+    {
+      "stage": "consensus",
+      "component": "Most-work chain rule",
+      "algorithms": [],
+      "vulnerability": "none",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "dogecoin",
+      "id": "dogecoin-consensus-88"
+    },
+    {
+      "stage": "finality",
+      "component": "Probabilistic (cumulative work)",
+      "algorithms": [
+        "pow-hash"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "dogecoin",
+      "id": "dogecoin-finality-89"
+    },
+    {
+      "stage": "state",
+      "component": "Merkle root (SHA-256d)",
+      "algorithms": [
+        "sha256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "dogecoin",
+      "id": "dogecoin-state-90"
+    },
+    {
+      "stage": "keygen",
+      "component": "Curve25519 spend/view keys; one-time stealth addresses via ECDH",
+      "algorithms": [
+        "ring-sig",
+        "ecdh"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "Jamtis / PQ encryption research (CSIDH)",
+          "url": "https://github.com/monero-project/research-lab/issues/151",
+          "status": "Research"
+        },
+        {
+          "label": "Carrot (address-conditional forward secrecy, not PQ)",
+          "url": "https://github.com/jeffro256/carrot/blob/master/carrot.md",
+          "status": "Pending"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://docs.getmonero.org/cryptography/",
+        "https://github.com/jeffro256/carrot/blob/master/carrot.md",
+        "https://github.com/monero-project/research-lab/issues/151"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "monero",
+      "id": "monero-keygen-91"
+    },
+    {
+      "stage": "signing",
+      "component": "CLSAG ring signatures and key images (FCMP++ planned, also DL-based)",
+      "algorithms": [
+        "ring-sig"
+      ],
+      "vulnerability": "shor",
+      "status": "No solution",
+      "proposals": [
+        {
+          "label": "No public proposal found",
+          "url": null,
+          "status": "-"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "FCMP++ improves privacy but is not post-quantum.",
+      "sources": [
+        "https://docs.getmonero.org/cryptography/",
+        "https://xmrdaily.com/monero-fcmp-plus-plus-hard-fork-status-november-2026/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "monero",
+      "id": "monero-signing-92"
+    },
+    {
+      "stage": "signing",
+      "component": "RingCT amounts: Pedersen commitments + Bulletproofs+",
+      "algorithms": [
+        "pedersen"
+      ],
+      "vulnerability": "shor",
+      "status": "No solution",
+      "proposals": [
+        {
+          "label": "No public proposal found",
+          "url": null,
+          "status": "-"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "A binding failure would allow undetectable inflation.",
+      "sources": [
+        "https://www.getmonero.org/resources/moneropedia/ringCT.html"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "monero",
+      "id": "monero-signing-93"
+    },
+    {
+      "stage": "txhash",
+      "component": "Transaction hashes (Keccak-256 / cn_fast_hash)",
+      "algorithms": [
+        "keccak256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://docs.getmonero.org/cryptography/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "monero",
+      "id": "monero-txhash-94"
+    },
+    {
+      "stage": "mempool",
+      "component": "Output and amount encryption via ECDH shared secrets (privacy)",
+      "algorithms": [
+        "ecdh"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "PQ encryption research",
+          "url": "https://github.com/monero-project/research-lab/issues/151",
+          "status": "Research"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "Harvest-now-decrypt-later risk to transaction privacy.",
+      "sources": [
+        "https://github.com/monero-project/research-lab/issues/151",
+        "https://github.com/jeffro256/carrot/blob/master/carrot.md"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "monero",
+      "id": "monero-mempool-95"
+    },
+    {
+      "stage": "proposal",
+      "component": "Mining: RandomX PoW",
+      "algorithms": [
+        "pow-hash"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/tevador/RandomX"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "monero",
+      "id": "monero-proposal-96"
+    },
+    {
+      "stage": "consensus",
+      "component": "Most-work chain rule",
+      "algorithms": [],
+      "vulnerability": "none",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/tevador/RandomX"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "monero",
+      "id": "monero-consensus-97"
+    },
+    {
+      "stage": "finality",
+      "component": "Probabilistic (cumulative work)",
+      "algorithms": [
+        "pow-hash"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://github.com/tevador/RandomX"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "monero",
+      "id": "monero-finality-98"
+    },
+    {
+      "stage": "state",
+      "component": "Block transaction tree hash (Keccak)",
+      "algorithms": [
+        "keccak256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://docs.getmonero.org/cryptography/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "monero",
+      "id": "monero-state-99"
+    },
+    {
+      "stage": "keygen",
+      "component": "secp256k1 accounts; Keccak-256 addresses",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "keccak256"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "ML-DSA-65 / SLH-DSA precompiles for smart accounts (ERC-4337, EIP-7702)",
+          "url": "https://github.com/0xPolygon/bor/pull/2516",
+          "status": "Devnet"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://polygon.technology/blog/polygon-post-quantum-readiness",
+        "https://github.com/0xPolygon/bor/pull/2516"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "polygon",
+      "id": "polygon-keygen-100"
+    },
+    {
+      "stage": "signing",
+      "component": "ECDSA transaction signatures",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "Precompiles via smart accounts; no native PQ transaction type announced",
+          "url": "https://polygon.technology/blog/polygon-post-quantum-readiness",
+          "status": "Devnet"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://polygon.technology/blog/polygon-post-quantum-readiness"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "polygon",
+      "id": "polygon-signing-101"
+    },
+    {
+      "stage": "txhash",
+      "component": "Transaction hashes (Keccak-256)",
+      "algorithms": [
+        "keccak256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://polygon.technology/blog/polygon-post-quantum-readiness"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "polygon",
+      "id": "polygon-txhash-102"
+    },
+    {
+      "stage": "p2p",
+      "component": "Bor devp2p RLPx (secp256k1 ECDH); Heimdall CometBFT SecretConnection (X25519 + Ed25519 node keys)",
+      "algorithms": [
+        "ecdh",
+        "ed25519"
+      ],
+      "vulnerability": "shor",
+      "status": "No solution",
+      "proposals": [
+        {
+          "label": "No public proposal found",
+          "url": null,
+          "status": "-"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "Polygon's websites and payment APIs already use hybrid X25519MLKEM768 TLS, but that is not the node P2P layer.",
+      "sources": [
+        "https://github.com/ethereum/devp2p/blob/master/rlpx.md",
+        "https://docs.cometbft.com/v0.38/spec/p2p/legacy-docs/peer",
+        "https://polygon.technology/blog/polygon-post-quantum-readiness"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "polygon",
+      "id": "polygon-p2p-103"
+    },
+    {
+      "stage": "mempool",
+      "component": "Signed transactions gossiped before inclusion",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "Smart-account migration with precompiles",
+          "url": "https://polygon.technology/blog/polygon-post-quantum-readiness",
+          "status": "Devnet"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://polygon.technology/blog/polygon-post-quantum-readiness"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "polygon",
+      "id": "polygon-mempool-104"
+    },
+    {
+      "stage": "proposal",
+      "component": "Bor block producers seal blocks (secp256k1)",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "Validator signatures to move to PQ next; roadmap in early 2027",
+          "url": "https://polygon.technology/blog/polygon-post-quantum-readiness",
+          "status": "Announced"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://polygon.technology/blog/polygon-post-quantum-readiness",
+        "https://docs.polygon.technology/pos/architecture/heimdall_v2/introduction/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "polygon",
+      "id": "polygon-proposal-105"
+    },
+    {
+      "stage": "consensus",
+      "component": "Heimdall validator signatures (secp256k1)",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "Heimdall validator signatures next, in step with Ethereum",
+          "url": "https://polygon.technology/blog/polygon-post-quantum-readiness",
+          "status": "Announced"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://polygon.technology/blog/polygon-post-quantum-readiness",
+        "https://docs.polygon.technology/pos/architecture/heimdall_v2/introduction/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "polygon",
+      "id": "polygon-consensus-106"
+    },
+    {
+      "stage": "finality",
+      "component": "Milestones / checkpoints signed by 2/3+ validators and submitted to Ethereum",
+      "algorithms": [
+        "ecdsa-secp256k1"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "Checkpoints to move to PQ schemes",
+          "url": "https://polygon.technology/blog/polygon-post-quantum-readiness",
+          "status": "Announced"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://polygon.technology/blog/polygon-post-quantum-readiness"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "polygon",
+      "id": "polygon-finality-107"
+    },
+    {
+      "stage": "state",
+      "component": "Merkle-Patricia trie (Keccak-256)",
+      "algorithms": [
+        "keccak256"
+      ],
+      "vulnerability": "grover",
+      "status": "Not required",
+      "proposals": [],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://polygon.technology/blog/polygon-post-quantum-readiness"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "polygon",
+      "id": "polygon-state-108"
+    },
+    {
+      "stage": "bridges",
+      "component": "PoS bridge verifying checkpoint signatures on Ethereum; Agglayer SP1 proofs with an EC wrapper",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "pairing-snark"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "Bridge rate limits and safeguards rolling out; PQ checkpoints planned",
+          "url": "https://polygon.technology/blog/polygon-post-quantum-readiness",
+          "status": "Announced"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "Inner proofs (Plonky3) are hash-based; the outer wrapper verified on Ethereum uses elliptic curves.",
+      "sources": [
+        "https://polygon.technology/blog/polygon-post-quantum-readiness"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "polygon",
+      "id": "polygon-bridges-109"
+    },
+    {
+      "stage": "keygen",
+      "component": "secp256k1, P-256 and WebAuthn (P-256 passkey) account keys",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "ecdsa-p256"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "Configurable Accounts (scheduled 8 Dec 2026), then SLH-DSA signers (January 2027)",
+          "url": "https://tempo.com/blog/tempo-is-going-post-quantum/",
+          "status": "Official plan"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://tempo.com/developers/docs/accounts/authentication",
+        "https://tempo.com/blog/tempo-is-going-post-quantum/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "tempo",
+      "id": "tempo-keygen-110"
+    },
+    {
+      "stage": "signing",
+      "component": "Transaction signatures (secp256k1 / P-256 / WebAuthn)",
+      "algorithms": [
+        "ecdsa-secp256k1",
+        "ecdsa-p256"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "SLH-DSA as first PQ signature scheme",
+          "url": "https://tempo.com/blog/tempo-is-going-post-quantum/",
+          "status": "Official plan"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://tempo.com/developers/docs/accounts/authentication",
+        "https://tempo.com/blog/tempo-is-going-post-quantum/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "tempo",
+      "id": "tempo-signing-111"
+    },
+    {
+      "stage": "p2p",
+      "component": "Validator identity keys (Ed25519) used in consensus networking",
+      "algorithms": [
+        "ed25519"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "PQ consensus upgrade with Commonware by end Q1 2027 (scheme not yet named)",
+          "url": "https://tempo.com/blog/tempo-is-going-post-quantum/",
+          "status": "Announced"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://tempo.com/developers/docs/guide/node/consensus-and-dkg",
+        "https://tempo.com/blog/tempo-is-going-post-quantum/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "tempo",
+      "id": "tempo-p2p-112"
+    },
+    {
+      "stage": "consensus",
+      "component": "Simplex BFT notarizations signed with a BLS12-381 threshold scheme; per-epoch DKG",
+      "algorithms": [
+        "bls-threshold",
+        "bls12-381"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "PQ consensus by end Q1 2027 (scheme not yet named)",
+          "url": "https://tempo.com/blog/tempo-is-going-post-quantum/",
+          "status": "Announced"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://tempo.com/developers/docs/guide/node/consensus-and-dkg",
+        "https://tempo.com/blog/tempo-is-going-post-quantum/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "tempo",
+      "id": "tempo-consensus-113"
+    },
+    {
+      "stage": "finality",
+      "component": "Finalization certificates verified against the BLS network identity",
+      "algorithms": [
+        "bls-threshold"
+      ],
+      "vulnerability": "shor",
+      "status": "In research",
+      "proposals": [
+        {
+          "label": "PQ consensus by end Q1 2027",
+          "url": "https://tempo.com/blog/tempo-is-going-post-quantum/",
+          "status": "Announced"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://tempo.com/developers/docs/guide/node/consensus-and-dkg",
+        "https://tempo.com/blog/tempo-is-going-post-quantum/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "tempo",
+      "id": "tempo-finality-114"
+    },
+    {
+      "stage": "bridges",
+      "component": "Tempo Zones: deposit details encrypted with ECC",
+      "algorithms": [
+        "ecdh"
+      ],
+      "vulnerability": "shor",
+      "status": "Proposed",
+      "proposals": [
+        {
+          "label": "Zone virtual deposit addresses with PQ symmetric encryption (January 2027)",
+          "url": "https://tempo.com/blog/tempo-is-going-post-quantum/",
+          "status": "Official plan"
+        }
+      ],
+      "confirmed_solution": "None",
+      "partial_mitigations": [],
+      "notes": "",
+      "sources": [
+        "https://tempo.com/blog/tempo-is-going-post-quantum/"
+      ],
+      "last_checked": "2026-12-04",
+      "chain": "tempo",
+      "id": "tempo-bridges-115"
+    }
+  ]
+}

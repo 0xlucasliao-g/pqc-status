@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post-Quantum Readiness Tracker</title>
+  <meta name="description" content="Independent tracker of post-quantum cryptography readiness across major blockchains: algorithms per lifecycle stage, Shor/Grover exposure, proposals and status.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div>
+        <h1>Post-Quantum Readiness Tracker</h1>
+        <p class="tagline">Which cryptography each blockchain relies on, from key generation to finality, what a quantum computer breaks, and what has been proposed to fix it.</p>
+      </div>
+      <div class="updated" id="last-updated" aria-live="polite">Loading…</div>
+    </div>
+    <nav class="wrap nav" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#matrix">Matrix</a>
+      <a href="#details">Detail table</a>
+      <a href="#chains">Chains</a>
+      <a href="#algorithms">Algorithms</a>
+      <a href="#changelog">Changelog</a>
+      <a href="#methodology">Methodology</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <noscript><p class="notice">This dashboard renders from <a href="data/pqc-status.json">data/pqc-status.json</a> and needs JavaScript.</p></noscript>
+    <div id="load-error" class="notice error" hidden></div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overview</h2>
+      <div class="cards" id="summary-cards"></div>
+      <div class="context" id="context"></div>
+    </section>
+
+    <section id="matrix" aria-labelledby="matrix-h">
+      <h2 id="matrix-h">Chain × lifecycle-stage matrix</h2>
+      <p class="hint">Each cell shows the <em>least-ready</em> status among that stage's components. Click a cell to filter the detail table.</p>
+      <div class="legend" id="legend"></div>
+      <div class="table-scroll"><table class="heatmap" id="heatmap"></table></div>
+    </section>
+
+    <section id="details" aria-labelledby="details-h">
+      <h2 id="details-h">Detail table</h2>
+      <form class="filters" id="filters" onsubmit="return false">
+        <label>Chain <select id="f-chain"><option value="">All</option></select></label>
+        <label>Stage <select id="f-stage"><option value="">All</option></select></label>
+        <label>Quantum impact <select id="f-vuln"><option value="">All</option></select></label>
+        <label>Status <select id="f-status"><option value="">All</option></select></label>
+        <label class="grow">Search <input type="search" id="f-q" placeholder="algorithm, proposal, component…"></label>
+        <button type="button" id="f-reset">Reset</button>
+      </form>
+      <p class="hint" id="row-count"></p>
+      <div class="table-scroll"><table class="data" id="detail-table">
+        <thead><tr>
+          <th data-sort="chain" scope="col">Chain</th>
+          <th data-sort="stage" scope="col">Stage</th>
+          <th data-sort="component" scope="col">Component</th>
+          <th scope="col">Algorithms</th>
+          <th data-sort="vulnerability" scope="col">Quantum impact</th>
+          <th scope="col">Proposals</th>
+          <th data-sort="status" scope="col">Status</th>
+          <th scope="col">Sources</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+
+    <section id="chains" aria-labelledby="chains-h">
+      <h2 id="chains-h">Per-chain drill-down</h2>
+      <div class="chain-tabs" id="chain-tabs" role="tablist"></div>
+      <div id="chain-detail"></div>
+    </section>
+
+    <section id="algorithms" aria-labelledby="algorithms-h">
+      <h2 id="algorithms-h">Algorithm reference</h2>
+      <p class="hint"><strong>Shor's algorithm</strong> solves factoring and discrete logarithms in polynomial time, so it <em>breaks</em> RSA and every elliptic-curve or pairing-based scheme outright. <strong>Grover's algorithm</strong> gives only a quadratic speed-up for brute-force search, so it <em>weakens</em> hashes and symmetric ciphers (roughly halving their security bits), which larger outputs or keys offset.</p>
+      <div id="algo-groups"></div>
+    </section>
+
+    <section id="changelog" aria-labelledby="changelog-h">
+      <h2 id="changelog-h">Changelog</h2>
+      <ol class="changelog" id="changelog-list"></ol>
+    </section>
+
+    <section id="methodology" aria-labelledby="methodology-h">
+      <h2 id="methodology-h">Methodology &amp; sources</h2>
+      <div id="methodology-body"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Independent, vendor-neutral tracker. Data: <a href="data/pqc-status.json">pqc-status.json</a> · <a href="data/changelog.json">changelog.json</a>. Not financial or security advice: always check the linked primary sources.</p>
+    </div>
+  </footer>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

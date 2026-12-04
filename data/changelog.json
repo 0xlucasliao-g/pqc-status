@@ -1,0 +1,88 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-04",
+      "chain": "all",
+      "type": "initial",
+      "summary": "Initial dataset: 12 chains, full lifecycle inventory; all sources checked 2026-12-04.",
+      "url": null
+    },
+    {
+      "date": "2026-12-03",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8530 (Post-Quantum Consensus Signatures: XMSS + STARK aggregation) created, status Draft.",
+      "url": "https://eips.ethereum.org/EIPS/eip-8530"
+    },
+    {
+      "date": "2026-12-03",
+      "chain": "bitcoin",
+      "type": "statement",
+      "summary": "Nine Bitcoin developers make PQ signatures their top priority; proposals targeted by end of January 2027.",
+      "url": "https://news.bitcoin.com/technology/9-bitcoin-developers-make-joint-statement-prioritizing-quantum-defense/"
+    },
+    {
+      "date": "2026-12-03",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "BIP-360 PQC test vectors fixed (bitcoin/bips PR #2376). BIP-360 remains Draft.",
+      "url": "https://github.com/bitcoin/bips/commit/13283d7a644ba8e98efe41b937e921aa25328352"
+    },
+    {
+      "date": "2026-12-03",
+      "chain": "xrpl",
+      "type": "implementation",
+      "summary": "Draft rippled PR #8815 adds ML-DSA-44 (Dilithium) behind the Quantum amendment.",
+      "url": "https://github.com/XRPLF/rippled/pull/8815"
+    },
+    {
+      "date": "2026-12-03",
+      "chain": "solana",
+      "type": "plan",
+      "summary": "Solana/Anza publish an accelerated plan: PQ asset security by 31 Mar 2027, Quantumglow PQ consensus by end of 2027.",
+      "url": "https://solana.com/news/solana-is-going-post-quantum"
+    },
+    {
+      "date": "2026-12-03",
+      "chain": "polygon",
+      "type": "plan",
+      "summary": "Polygon: ML-DSA-65 precompile live on devnet (Bor PR #2516), Amoy next; dated PQ roadmap promised for early 2027.",
+      "url": "https://polygon.technology/blog/polygon-post-quantum-readiness"
+    },
+    {
+      "date": "2026-12-03",
+      "chain": "tempo",
+      "type": "plan",
+      "summary": "Tempo commits to PQ security by end of Q1 2027 (SLH-DSA accounts, PQ Zone deposits, PQ consensus).",
+      "url": "https://tempo.com/blog/tempo-is-going-post-quantum/"
+    },
+    {
+      "date": "2026-12-03",
+      "chain": "bnb",
+      "type": "proposal",
+      "summary": "BEP-713 (BSC PQC migration roadmap) updated; BEP-736 PQ precompiles (Draft) and BEP-708 hybrid RLPx (Draft PR) indexed.",
+      "url": "https://github.com/bnb-chain/BEPs/pull/713"
+    },
+    {
+      "date": "2026-12-03",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "Zakura announces Bonsai (SPHINCS-variant PQ signatures for transparent addresses); no ZIP yet.",
+      "url": "https://zec.guide/is-zcash-quantum-safe"
+    },
+    {
+      "date": "2026-12-02",
+      "chain": "all",
+      "type": "context",
+      "summary": "NSA/CISA/ONCD joint statement urges an accelerated PQC transition after AI-lab cryptography disclosures.",
+      "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+    },
+    {
+      "date": "2026-11-30",
+      "chain": "all",
+      "type": "context",
+      "summary": "CIRG assessment of Anthropic lattice cryptanalysis: lower long-term confidence in structured lattices, no practical break.",
+      "url": "https://cirg.org/statements/1/"
+    }
+  ]
+}
