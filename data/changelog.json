@@ -1,6 +1,55 @@
 {
   "entries": [
     {
+      "date": "2026-12-06",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "Unnumbered draft BIP extending BIP-360 with a PQ leaf version and algorithm-agile OP_CHECKSIGPQ (ML-DSA, SLH-DSA) opened as bitcoin/bips PR #2395; open, unmerged. Signing row stays In research.",
+      "url": "https://github.com/bitcoin/bips/pull/2395"
+    },
+    {
+      "date": "2026-12-06",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "Draft ZIP \"Post-Quantum Transparent Protocol\" (PQ transparent outputs spent with hash-based signatures, NU8) opened in zips PR #1518; unmerged, scheme spec (Bonsai) not yet public. Rows stay In research.",
+      "url": "https://github.com/zcash/zips/pull/1518"
+    },
+    {
+      "date": "2026-12-05",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8141 (Frame Transaction, Draft) now specifies a native LEANSPHINCS_VERIFIER for stateless hash-based PQ transaction signatures (EIPs PR #12714 merged).",
+      "url": "https://github.com/ethereum/EIPs/pull/12714"
+    },
+    {
+      "date": "2026-12-05",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8800 (Precompiles for SLH-DSA Verification) opened as EIPs PR #12812; unmerged.",
+      "url": "https://github.com/ethereum/EIPs/pull/12812"
+    },
+    {
+      "date": "2026-12-05",
+      "chain": "ethereum",
+      "type": "plan",
+      "summary": "EF developers target three parallel leanXMSS PQ devnets for 8 Dec 2026 (182 nodes, 65,536 validators, eight CL clients); devnets only (third-party report of an X post).",
+      "url": "https://blockbeaconchain.com/2026/12/05/ethereum-developers-target-december-8-for-three-post-quantum-devnets/"
+    },
+    {
+      "date": "2026-12-05",
+      "chain": "tron",
+      "type": "statement",
+      "summary": "Justin Sun sets Q1 2027 for a complete TRON PQ solution; no mainnet date. TIP-899 still Draft; only FN-DSA-512 enabled on Nile.",
+      "url": "https://onchainbeat.com/news/2026/12/justin-sun-sets-q1-2027-for-tron-post-quantum-upgrade/"
+    },
+    {
+      "date": "2026-12-05",
+      "chain": "monero",
+      "type": "context",
+      "summary": "MRL issue #167 calls for accelerated research on a fully post-quantum Monero (PQ privacy and soundness, migration via PQ turnstile); no scheme or spec.",
+      "url": "https://github.com/monero-project/research-lab/issues/167"
+    },
+    {
       "date": "2026-12-04",
       "chain": "hyperliquid",
       "type": "status-change",
