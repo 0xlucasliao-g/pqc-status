@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Post-Quantum Readiness Tracker",
-    "last_updated": "2026-12-06",
+    "last_updated": "2026-12-07",
     "schema_version": 1,
     "description": "Cryptographic inventory of major blockchains across the transaction lifecycle, with quantum exposure and post-quantum migration status.",
     "chain_selection": {
@@ -33,6 +33,16 @@
       "next_in_line": "Cardano (ADA, CoinGecko rank 18) would be the 11th L1."
     },
     "context": [
+      {
+        "date": "2026-12-06",
+        "text": "Ethereum Foundation: the BN254 pairing curve (used by Tornado Cash and many SNARK verifiers) should now be treated as insecure, including against classical attackers; Ethereum L1 is not at risk.",
+        "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning"
+      },
+      {
+        "date": "2026-12-05",
+        "text": "OpenAI and Anthropic joint statement: models found pre-existing mathematical weaknesses in some widely used cryptography (algorithms not named); NIST PQC standards unaffected; both labs moving their own PQC migration to H1 2027.",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+      },
       {
         "date": "2026-12-03",
         "text": "NIST statement: after assessing the Anthropic research it remains confident in its PQC standards, urges organisations to aggressively accelerate PQC migration, and will soon publish a revised, more aggressive deprecation timeline for quantum-vulnerable algorithms (no new dates yet).",
@@ -589,7 +599,7 @@
           "status": "Statement"
         }
       ],
-      "last_checked": "2026-12-06"
+      "last_checked": "2026-12-07"
     },
     {
       "id": "ethereum",
@@ -637,7 +647,7 @@
           "status": "Roadmap"
         }
       ],
-      "last_checked": "2026-12-06"
+      "last_checked": "2026-12-07"
     },
     {
       "id": "bnb",
@@ -670,7 +680,7 @@
           "status": "Draft (PR)"
         }
       ],
-      "last_checked": "2026-12-06"
+      "last_checked": "2026-12-07"
     },
     {
       "id": "xrpl",
@@ -693,7 +703,7 @@
           "status": "Open PR (unmerged)"
         }
       ],
-      "last_checked": "2026-12-06"
+      "last_checked": "2026-12-07"
     },
     {
       "id": "solana",
@@ -726,7 +736,7 @@
           "status": "Live (opt-in)"
         }
       ],
-      "last_checked": "2026-12-06"
+      "last_checked": "2026-12-07"
     },
     {
       "id": "tron",
@@ -744,7 +754,7 @@
           "status": "Draft"
         }
       ],
-      "last_checked": "2026-12-06"
+      "last_checked": "2026-12-07"
     },
     {
       "id": "zcash",
@@ -772,7 +782,7 @@
           "status": "Draft text (PR)"
         }
       ],
-      "last_checked": "2026-12-06"
+      "last_checked": "2026-12-07"
     },
     {
       "id": "hyperliquid",
@@ -790,7 +800,7 @@
           "status": "Announced"
         }
       ],
-      "last_checked": "2026-12-06"
+      "last_checked": "2026-12-07"
     },
     {
       "id": "dogecoin",
@@ -808,7 +818,7 @@
           "status": "Draft"
         }
       ],
-      "last_checked": "2026-12-06"
+      "last_checked": "2026-12-07"
     },
     {
       "id": "monero",
@@ -831,7 +841,7 @@
           "status": "Research"
         }
       ],
-      "last_checked": "2026-12-06"
+      "last_checked": "2026-12-07"
     },
     {
       "id": "polygon",
@@ -854,7 +864,7 @@
           "status": "Open PR / devnet"
         }
       ],
-      "last_checked": "2026-12-06"
+      "last_checked": "2026-12-07"
     },
     {
       "id": "tempo",
@@ -872,7 +882,7 @@
           "status": "Official plan"
         }
       ],
-      "last_checked": "2026-12-06"
+      "last_checked": "2026-12-07"
     }
   ],
   "rows": [
@@ -911,7 +921,7 @@
         "https://bips.dev/361/",
         "https://github.com/bitcoin/bips/pull/2388"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bitcoin",
       "id": "bitcoin-keygen-0"
     },
@@ -939,18 +949,25 @@
           "label": "bitcoin/bips PR #2395: unnumbered draft extending BIP-360 with PQ leaf version 0xC2 and algorithm-agile OP_CHECKSIGPQ (ML-DSA, SLH-DSA); open, unmerged, no BIP number",
           "url": "https://github.com/bitcoin/bips/pull/2395",
           "status": "Open PR"
+        },
+        {
+          "label": "bitcoin/bips PR #2398: unnumbered draft BIP \"P2MR ML-DSA-65 Transaction Authorization\" (pure FIPS 204 ML-DSA-65 in a P2MR leaf, requires BIP-360); open, unmerged, no BIP number",
+          "url": "https://github.com/bitcoin/bips/pull/2398",
+          "status": "Draft PR (open)"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "No assigned PQ signature BIP exists yet. Unnumbered drafts have been submitted as bips PRs (#2381, ML-DSA-44 OP_CHECKSIGPQ, closed 3 Dec 2026 without merge; #2395, opened 6 Dec 2026 SGT, open); status stays In research until a draft is accepted/numbered or the developer group publishes its proposal.",
+      "notes": "No assigned PQ signature BIP exists yet. Unnumbered drafts have been submitted as bips PRs (#2381, ML-DSA-44 OP_CHECKSIGPQ, closed 3 Dec 2026 without merge; #2395, opened 6 Dec 2026 SGT, open); status stays In research until a draft is accepted/numbered or the developer group publishes its proposal. A further unnumbered draft, bips PR #2398 (ML-DSA-65 P2MR leaf authorization with a regtest Bitcoin Core prototype), was opened 6 Dec 2026 after a bitcoin-dev post on 3 Dec; open, unmerged.",
       "sources": [
         "https://news.bitcoin.com/technology/9-bitcoin-developers-make-joint-statement-prioritizing-quantum-defense/",
         "https://groups.google.com/g/bitcoindev",
         "https://bips.dev/360/",
-        "https://github.com/bitcoin/bips/pull/2395"
+        "https://github.com/bitcoin/bips/pull/2395",
+        "https://github.com/bitcoin/bips/pull/2398",
+        "https://groups.google.com/g/bitcoindev/c/grlb67pHBzc"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bitcoin",
       "id": "bitcoin-signing-1"
     },
@@ -969,7 +986,7 @@
       "sources": [
         "https://arxiv.org/abs/quant-ph/9605043"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bitcoin",
       "id": "bitcoin-txhash-2"
     },
@@ -995,7 +1012,7 @@
       "sources": [
         "https://github.com/bitcoin/bips/blob/master/bip-0324.mediawiki"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bitcoin",
       "id": "bitcoin-p2p-3"
     },
@@ -1022,7 +1039,7 @@
         "https://bips.dev/360/",
         "https://news.bitcoin.com/technology/9-bitcoin-developers-make-joint-statement-prioritizing-quantum-defense/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bitcoin",
       "id": "bitcoin-mempool-4"
     },
@@ -1041,7 +1058,7 @@
       "sources": [
         "https://arxiv.org/abs/quant-ph/9605043"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bitcoin",
       "id": "bitcoin-proposal-5"
     },
@@ -1058,7 +1075,7 @@
       "sources": [
         "https://arxiv.org/abs/quant-ph/9605043"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bitcoin",
       "id": "bitcoin-consensus-6"
     },
@@ -1077,7 +1094,7 @@
       "sources": [
         "https://arxiv.org/abs/quant-ph/9605043"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bitcoin",
       "id": "bitcoin-finality-7"
     },
@@ -1096,7 +1113,7 @@
       "sources": [
         "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bitcoin",
       "id": "bitcoin-state-8"
     },
@@ -1115,7 +1132,7 @@
       "sources": [
         "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bitcoin",
       "id": "bitcoin-bridges-9"
     },
@@ -1172,7 +1189,7 @@
         "https://github.com/ethereum/EIPs/pull/12714",
         "https://github.com/ethereum/EIPs/pull/12812"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "ethereum",
       "id": "ethereum-keygen-10"
     },
@@ -1216,7 +1233,7 @@
         "https://github.com/ethereum/EIPs/pull/12714",
         "https://github.com/ethereum/EIPs/pull/12812"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "ethereum",
       "id": "ethereum-signing-11"
     },
@@ -1235,7 +1252,7 @@
       "sources": [
         "https://arxiv.org/abs/quant-ph/9605043"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "ethereum",
       "id": "ethereum-txhash-12"
     },
@@ -1262,7 +1279,7 @@
       "sources": [
         "https://github.com/ethereum/devp2p/blob/master/rlpx.md"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "ethereum",
       "id": "ethereum-p2p-13"
     },
@@ -1288,7 +1305,7 @@
       "sources": [
         "https://github.com/libp2p/specs/blob/master/noise/README.md"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "ethereum",
       "id": "ethereum-p2p-14"
     },
@@ -1320,7 +1337,7 @@
         "https://eips.ethereum.org/EIPS/eip-8141",
         "https://github.com/ethereum/EIPs/pull/12714"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "ethereum",
       "id": "ethereum-mempool-15"
     },
@@ -1351,7 +1368,7 @@
         "https://eips.ethereum.org/EIPS/eip-8530",
         "https://eips.ethereum.org/EIPS/eip-8483"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "ethereum",
       "id": "ethereum-proposal-16"
     },
@@ -1377,14 +1394,15 @@
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "Weekly multi-client PQ interop devnets; leanVM aggregation in development. EF developer binji (X, 5 Dec 2026, reported by Block Beacon Chain) said three parallel leanXMSS devnets are targeted for 8 Dec 2026 (182 nodes, 65,536 validators, eight CL clients); devnets only.",
+      "notes": "Weekly multi-client PQ interop devnets; leanVM aggregation in development. EF developer binji (X, 5 Dec 2026, reported by Block Beacon Chain) said three parallel leanXMSS devnets are targeted for 8 Dec 2026 (182 nodes, 65,536 validators, eight CL clients); devnets only. Vitalik Buterin (X, 6 Dec 2026, reported by The Block) said BLS12-381 is \"no longer comfortably safe\" and that researchers are refining even-more-accelerated plans for a bare-bones PQ consensus transition; no new spec or date published.",
       "sources": [
         "https://eips.ethereum.org/EIPS/eip-8530",
         "https://leanroadmap.org/",
         "https://ethereum.org/roadmap/security/quantum-resistance/",
-        "https://blockbeaconchain.com/2026/12/05/ethereum-developers-target-december-8-for-three-post-quantum-devnets/"
+        "https://blockbeaconchain.com/2026/12/05/ethereum-developers-target-december-8-for-three-post-quantum-devnets/",
+        "https://www.theblock.co/news/defi/2026-12-06-vitalik-buterin-says-cryptography-behind-ethereums-validators-is-no-longer-comfortably-safe-450816"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "ethereum",
       "id": "ethereum-consensus-17"
     },
@@ -1410,7 +1428,7 @@
         "https://eips.ethereum.org/EIPS/eip-8530",
         "https://pq.ethereum.org/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "ethereum",
       "id": "ethereum-finality-18"
     },
@@ -1430,7 +1448,7 @@
       "sources": [
         "https://github.com/ethereum/consensus-specs"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "ethereum",
       "id": "ethereum-state-19"
     },
@@ -1456,7 +1474,7 @@
         "https://eips.ethereum.org/EIPS/eip-4844",
         "https://pq.ethereum.org/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "ethereum",
       "id": "ethereum-state-20"
     },
@@ -1479,12 +1497,13 @@
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "Rollups and bridges verifying Groth16/PLONK proofs on L1 need their own migration.",
+      "notes": "Rollups and bridges verifying Groth16/PLONK proofs on L1 need their own migration. On 6 Dec 2026 the Ethereum Foundation said BN254 should be treated as insecure even against classical (non-quantum) attackers; L1 and ordinary wallets are not at risk, but Tornado Cash users were told to withdraw and rollups, bridges and apps using BN254 proofs should re-examine their defence in depth.",
       "sources": [
         "https://eips.ethereum.org/EIPS/eip-2537",
-        "https://ethereum.org/roadmap/security/quantum-resistance/"
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://blog.ethereum.org/2026/12/06/bn254-security-warning"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "ethereum",
       "id": "ethereum-bridges-21"
     },
@@ -1516,7 +1535,7 @@
         "https://github.com/bnb-chain/BEPs/pull/713",
         "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bnb",
       "id": "bnb-keygen-22"
     },
@@ -1547,7 +1566,7 @@
         "https://github.com/bnb-chain/BEPs/pull/713",
         "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bnb",
       "id": "bnb-signing-23"
     },
@@ -1566,7 +1585,7 @@
       "sources": [
         "https://github.com/bnb-chain/BEPs/pull/713"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bnb",
       "id": "bnb-txhash-24"
     },
@@ -1592,7 +1611,7 @@
         "https://github.com/bnb-chain/BEPs/pull/708",
         "https://github.com/bnb-chain/BEPs/pull/713"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bnb",
       "id": "bnb-p2p-25"
     },
@@ -1618,7 +1637,7 @@
       "sources": [
         "https://github.com/bnb-chain/BEPs/pull/713"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bnb",
       "id": "bnb-p2p-26"
     },
@@ -1643,7 +1662,7 @@
       "sources": [
         "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bnb",
       "id": "bnb-mempool-27"
     },
@@ -1668,7 +1687,7 @@
       "sources": [
         "https://github.com/bnb-chain/BEPs/pull/713"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bnb",
       "id": "bnb-proposal-28"
     },
@@ -1694,7 +1713,7 @@
         "https://github.com/bnb-chain/BEPs/pull/713",
         "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP126.md"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bnb",
       "id": "bnb-consensus-29"
     },
@@ -1720,7 +1739,7 @@
         "https://github.com/bnb-chain/BEPs/pull/713",
         "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP126.md"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bnb",
       "id": "bnb-finality-30"
     },
@@ -1739,7 +1758,7 @@
       "sources": [
         "https://github.com/bnb-chain/BEPs/pull/713"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bnb",
       "id": "bnb-state-31"
     },
@@ -1765,7 +1784,7 @@
         "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-336.md",
         "https://github.com/bnb-chain/BEPs/pull/713"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bnb",
       "id": "bnb-state-32"
     },
@@ -1792,7 +1811,7 @@
       "sources": [
         "https://github.com/bnb-chain/BEPs/pull/713"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "bnb",
       "id": "bnb-bridges-33"
     },
@@ -1819,7 +1838,7 @@
       "sources": [
         "https://github.com/XRPLF/XRPL-Standards/discussions/295"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "xrpl",
       "id": "xrpl-keygen-34"
     },
@@ -1853,7 +1872,7 @@
         "https://cryptoquantum.info/chain/xrp",
         "https://www.theblock.co/news/ecosystems/2026-12-04-ripple-ceo-says-firm-moving-faster-to-make-xrp-quantum-safe-as-crypto-scrambles-to-upgrade-security-450165"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "xrpl",
       "id": "xrpl-signing-35"
     },
@@ -1872,7 +1891,7 @@
       "sources": [
         "https://xrpl.org/docs/references/protocol/data-types/basic-data-types"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "xrpl",
       "id": "xrpl-txhash-36"
     },
@@ -1898,7 +1917,7 @@
       "sources": [
         "https://github.com/XRPLF/XRPL-Standards/discussions/295"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "xrpl",
       "id": "xrpl-p2p-37"
     },
@@ -1924,7 +1943,7 @@
       "sources": [
         "https://github.com/XRPLF/XRPL-Standards/discussions/295"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "xrpl",
       "id": "xrpl-mempool-38"
     },
@@ -1949,7 +1968,7 @@
       "sources": [
         "https://github.com/XRPLF/XRPL-Standards/discussions/295"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "xrpl",
       "id": "xrpl-proposal-39"
     },
@@ -1974,7 +1993,7 @@
       "sources": [
         "https://github.com/XRPLF/XRPL-Standards/discussions/295"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "xrpl",
       "id": "xrpl-consensus-40"
     },
@@ -1999,7 +2018,7 @@
       "sources": [
         "https://github.com/XRPLF/XRPL-Standards/discussions/295"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "xrpl",
       "id": "xrpl-finality-41"
     },
@@ -2018,7 +2037,7 @@
       "sources": [
         "https://xrpl.org/docs/references/protocol/data-types/basic-data-types"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "xrpl",
       "id": "xrpl-state-42"
     },
@@ -2056,7 +2075,7 @@
         "https://solana.com/news/solana-is-going-post-quantum",
         "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "solana",
       "id": "solana-keygen-43"
     },
@@ -2093,7 +2112,7 @@
         "https://solana.com/news/solana-is-going-post-quantum",
         "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "solana",
       "id": "solana-signing-44"
     },
@@ -2113,7 +2132,7 @@
       "sources": [
         "https://solana.com/news/solana-is-going-post-quantum"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "solana",
       "id": "solana-txhash-45"
     },
@@ -2139,7 +2158,7 @@
       "sources": [
         "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "solana",
       "id": "solana-p2p-46"
     },
@@ -2164,7 +2183,7 @@
       "sources": [
         "https://solana.com/news/solana-is-going-post-quantum"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "solana",
       "id": "solana-mempool-47"
     },
@@ -2189,7 +2208,7 @@
       "sources": [
         "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "solana",
       "id": "solana-proposal-48"
     },
@@ -2215,7 +2234,7 @@
         "https://solana.com/news/solana-is-going-post-quantum",
         "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "solana",
       "id": "solana-consensus-49"
     },
@@ -2240,7 +2259,7 @@
       "sources": [
         "https://solana.com/news/solana-is-going-post-quantum"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "solana",
       "id": "solana-finality-50"
     },
@@ -2260,7 +2279,7 @@
       "sources": [
         "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0215-accounts-lattice-hash.md"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "solana",
       "id": "solana-state-51"
     },
@@ -2288,7 +2307,7 @@
         "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0579-keccak-p1600-syscall.md",
         "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "solana",
       "id": "solana-bridges-52"
     },
@@ -2314,7 +2333,7 @@
       "sources": [
         "https://github.com/tronprotocol/tips/issues/899"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "tron",
       "id": "tron-keygen-53"
     },
@@ -2346,7 +2365,7 @@
         "https://medium.com/tronnetwork/trying-tron-post-quantum-pq-signatures-on-the-testnet-cbf0d4770e1f",
         "https://onchainbeat.com/news/2026/12/justin-sun-sets-q1-2027-for-tron-post-quantum-upgrade/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "tron",
       "id": "tron-signing-54"
     },
@@ -2365,7 +2384,7 @@
       "sources": [
         "https://developers.tron.network/docs/tron-protocol-transaction"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "tron",
       "id": "tron-txhash-55"
     },
@@ -2390,7 +2409,7 @@
       "sources": [
         "https://github.com/tronprotocol/tips/issues/899"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "tron",
       "id": "tron-p2p-56"
     },
@@ -2415,7 +2434,7 @@
       "sources": [
         "https://github.com/tronprotocol/tips/issues/899"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "tron",
       "id": "tron-mempool-57"
     },
@@ -2440,7 +2459,7 @@
       "sources": [
         "https://github.com/tronprotocol/tips/issues/899"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "tron",
       "id": "tron-proposal-58"
     },
@@ -2465,7 +2484,7 @@
       "sources": [
         "https://github.com/tronprotocol/tips/issues/899"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "tron",
       "id": "tron-consensus-59"
     },
@@ -2490,7 +2509,7 @@
       "sources": [
         "https://github.com/tronprotocol/tips/issues/899"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "tron",
       "id": "tron-finality-60"
     },
@@ -2509,7 +2528,7 @@
       "sources": [
         "https://developers.tron.network/docs/tron-protocol-transaction"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "tron",
       "id": "tron-state-61"
     },
@@ -2534,7 +2553,7 @@
       "sources": [
         "https://github.com/tronprotocol/tips/issues/899"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "tron",
       "id": "tron-bridges-62"
     },
@@ -2581,7 +2600,7 @@
         "https://github.com/zcash/zips/issues/1509",
         "https://github.com/zcash/zips/issues/1513"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "zcash",
       "id": "zcash-keygen-63"
     },
@@ -2614,7 +2633,7 @@
         "https://zips.z.cash/zip-2005",
         "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "zcash",
       "id": "zcash-keygen-64"
     },
@@ -2652,7 +2671,7 @@
         "https://zec.guide/is-zcash-quantum-safe",
         "https://github.com/zcash/zips/pull/1518"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "zcash",
       "id": "zcash-signing-65"
     },
@@ -2684,7 +2703,7 @@
         "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/",
         "https://zips.z.cash/zip-0209"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "zcash",
       "id": "zcash-signing-66"
     },
@@ -2703,7 +2722,7 @@
       "sources": [
         "https://zips.z.cash/zip-0244"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "zcash",
       "id": "zcash-txhash-67"
     },
@@ -2729,7 +2748,7 @@
         "https://zec.guide/is-zcash-quantum-safe",
         "https://zips.z.cash/zip-2005"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "zcash",
       "id": "zcash-mempool-68"
     },
@@ -2748,7 +2767,7 @@
       "sources": [
         "https://zips.z.cash/protocol/protocol.pdf"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "zcash",
       "id": "zcash-proposal-69"
     },
@@ -2765,7 +2784,7 @@
       "sources": [
         "https://zips.z.cash/protocol/protocol.pdf"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "zcash",
       "id": "zcash-consensus-70"
     },
@@ -2784,7 +2803,7 @@
       "sources": [
         "https://zips.z.cash/protocol/protocol.pdf"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "zcash",
       "id": "zcash-finality-71"
     },
@@ -2811,7 +2830,7 @@
         "https://zips.z.cash/protocol/protocol.pdf",
         "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "zcash",
       "id": "zcash-state-72"
     },
@@ -2830,7 +2849,7 @@
       "sources": [
         "https://zips.z.cash/protocol/protocol.pdf"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "zcash",
       "id": "zcash-state-73"
     },
@@ -2864,7 +2883,7 @@
         "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview",
         "https://www.coindesk.com/business/2026/12/04/hyperliquid-says-its-main-blockchain-is-well-positioned-to-move-to-post-quantum"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "hyperliquid",
       "id": "hyperliquid-keygen-74"
     },
@@ -2890,7 +2909,7 @@
         "https://cryptoquantum.info/chain/hype",
         "https://www.coindesk.com/business/2026/12/04/hyperliquid-says-its-main-blockchain-is-well-positioned-to-move-to-post-quantum"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "hyperliquid",
       "id": "hyperliquid-signing-75"
     },
@@ -2909,7 +2928,7 @@
       "sources": [
         "https://cryptoquantum.info/chain/hype"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "hyperliquid",
       "id": "hyperliquid-txhash-76"
     },
@@ -2932,7 +2951,7 @@
       "sources": [
         "https://cryptoquantum.info/chain/hype"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "hyperliquid",
       "id": "hyperliquid-p2p-77"
     },
@@ -2958,7 +2977,7 @@
         "https://cryptoquantum.info/chain/hype",
         "https://www.coindesk.com/business/2026/12/04/hyperliquid-says-its-main-blockchain-is-well-positioned-to-move-to-post-quantum"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "hyperliquid",
       "id": "hyperliquid-mempool-78"
     },
@@ -2983,7 +3002,7 @@
         "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview",
         "https://www.coindesk.com/business/2026/12/04/hyperliquid-says-its-main-blockchain-is-well-positioned-to-move-to-post-quantum"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "hyperliquid",
       "id": "hyperliquid-proposal-79"
     },
@@ -3007,7 +3026,7 @@
         "https://cryptoquantum.info/chain/hype",
         "https://www.coindesk.com/business/2026/12/04/hyperliquid-says-its-main-blockchain-is-well-positioned-to-move-to-post-quantum"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "hyperliquid",
       "id": "hyperliquid-consensus-80"
     },
@@ -3031,7 +3050,7 @@
         "https://cryptoquantum.info/chain/hype",
         "https://www.coindesk.com/business/2026/12/04/hyperliquid-says-its-main-blockchain-is-well-positioned-to-move-to-post-quantum"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "hyperliquid",
       "id": "hyperliquid-finality-81"
     },
@@ -3056,7 +3075,7 @@
       "sources": [
         "https://cryptoquantum.info/chain/hype"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "hyperliquid",
       "id": "hyperliquid-bridges-82"
     },
@@ -3089,7 +3108,7 @@
         "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/",
         "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "dogecoin",
       "id": "dogecoin-keygen-83"
     },
@@ -3115,7 +3134,7 @@
         "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/",
         "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "dogecoin",
       "id": "dogecoin-signing-84"
     },
@@ -3134,7 +3153,7 @@
       "sources": [
         "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "dogecoin",
       "id": "dogecoin-txhash-85"
     },
@@ -3159,7 +3178,7 @@
       "sources": [
         "https://raw.githubusercontent.com/dogecoinfoundation/libdogecoin/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "dogecoin",
       "id": "dogecoin-mempool-86"
     },
@@ -3179,7 +3198,7 @@
         "https://github.com/dogecoin/dogecoin/blob/master/src/primitives/pureheader.cpp",
         "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "dogecoin",
       "id": "dogecoin-proposal-87"
     },
@@ -3196,7 +3215,7 @@
       "sources": [
         "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "dogecoin",
       "id": "dogecoin-consensus-88"
     },
@@ -3215,7 +3234,7 @@
       "sources": [
         "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "dogecoin",
       "id": "dogecoin-finality-89"
     },
@@ -3234,7 +3253,7 @@
       "sources": [
         "https://qdaycountdown.com/crypto/is-dogecoin-quantum-safe/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "dogecoin",
       "id": "dogecoin-state-90"
     },
@@ -3257,18 +3276,24 @@
           "label": "Carrot (address-conditional forward secrecy, not PQ)",
           "url": "https://github.com/jeffro256/carrot/blob/master/carrot.md",
           "status": "Pending"
+        },
+        {
+          "label": "MRL issue #171: per-output 2 KiB random-looking blob so addresses can choose their PQ KEM (candidates Kopis / M-LWR and Kemeleon / ML-KEM encoding; hybrid with ECDH possible)",
+          "url": "https://github.com/monero-project/research-lab/issues/171",
+          "status": "Research"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "",
+      "notes": "MRL issue #171 (kayabaNerve, opened 7 Dec 2026 SGT) proposes a KEM-agnostic output design for the first PQ protocol and argues against isogeny-based MIKE for now; discussion only, no spec.",
       "sources": [
         "https://docs.getmonero.org/cryptography/",
         "https://github.com/jeffro256/carrot/blob/master/carrot.md",
         "https://github.com/monero-project/research-lab/issues/151",
-        "https://github.com/monero-project/research-lab/issues/167"
+        "https://github.com/monero-project/research-lab/issues/167",
+        "https://github.com/monero-project/research-lab/issues/171"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "monero",
       "id": "monero-keygen-91"
     },
@@ -3295,7 +3320,7 @@
         "https://xmrdaily.com/monero-fcmp-plus-plus-hard-fork-status-november-2026/",
         "https://github.com/monero-project/research-lab/issues/167"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "monero",
       "id": "monero-signing-92"
     },
@@ -3320,7 +3345,7 @@
       "sources": [
         "https://www.getmonero.org/resources/moneropedia/ringCT.html"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "monero",
       "id": "monero-signing-93"
     },
@@ -3339,7 +3364,7 @@
       "sources": [
         "https://docs.getmonero.org/cryptography/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "monero",
       "id": "monero-txhash-94"
     },
@@ -3356,17 +3381,23 @@
           "label": "PQ encryption research",
           "url": "https://github.com/monero-project/research-lab/issues/151",
           "status": "Research"
+        },
+        {
+          "label": "MRL issue #171: per-output 2 KiB random-looking blob so addresses can choose their PQ KEM (candidates Kopis / M-LWR and Kemeleon / ML-KEM encoding; hybrid with ECDH possible)",
+          "url": "https://github.com/monero-project/research-lab/issues/171",
+          "status": "Research"
         }
       ],
       "confirmed_solution": "None",
       "partial_mitigations": [],
-      "notes": "Harvest-now-decrypt-later risk to transaction privacy.",
+      "notes": "Harvest-now-decrypt-later risk to transaction privacy. MRL issue #171 (kayabaNerve, opened 7 Dec 2026 SGT) proposes a KEM-agnostic output design for the first PQ protocol and argues against isogeny-based MIKE for now; discussion only, no spec.",
       "sources": [
         "https://github.com/monero-project/research-lab/issues/151",
         "https://github.com/jeffro256/carrot/blob/master/carrot.md",
-        "https://github.com/monero-project/research-lab/issues/167"
+        "https://github.com/monero-project/research-lab/issues/167",
+        "https://github.com/monero-project/research-lab/issues/171"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "monero",
       "id": "monero-mempool-95"
     },
@@ -3385,7 +3416,7 @@
       "sources": [
         "https://github.com/tevador/RandomX"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "monero",
       "id": "monero-proposal-96"
     },
@@ -3402,7 +3433,7 @@
       "sources": [
         "https://github.com/tevador/RandomX"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "monero",
       "id": "monero-consensus-97"
     },
@@ -3421,7 +3452,7 @@
       "sources": [
         "https://github.com/tevador/RandomX"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "monero",
       "id": "monero-finality-98"
     },
@@ -3440,7 +3471,7 @@
       "sources": [
         "https://docs.getmonero.org/cryptography/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "monero",
       "id": "monero-state-99"
     },
@@ -3467,7 +3498,7 @@
         "https://polygon.technology/blog/polygon-post-quantum-readiness",
         "https://github.com/0xPolygon/bor/pull/2516"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "polygon",
       "id": "polygon-keygen-100"
     },
@@ -3492,7 +3523,7 @@
       "sources": [
         "https://polygon.technology/blog/polygon-post-quantum-readiness"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "polygon",
       "id": "polygon-signing-101"
     },
@@ -3511,7 +3542,7 @@
       "sources": [
         "https://polygon.technology/blog/polygon-post-quantum-readiness"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "polygon",
       "id": "polygon-txhash-102"
     },
@@ -3539,7 +3570,7 @@
         "https://docs.cometbft.com/v0.38/spec/p2p/legacy-docs/peer",
         "https://polygon.technology/blog/polygon-post-quantum-readiness"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "polygon",
       "id": "polygon-p2p-103"
     },
@@ -3564,7 +3595,7 @@
       "sources": [
         "https://polygon.technology/blog/polygon-post-quantum-readiness"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "polygon",
       "id": "polygon-mempool-104"
     },
@@ -3590,7 +3621,7 @@
         "https://polygon.technology/blog/polygon-post-quantum-readiness",
         "https://docs.polygon.technology/pos/architecture/heimdall_v2/introduction/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "polygon",
       "id": "polygon-proposal-105"
     },
@@ -3616,7 +3647,7 @@
         "https://polygon.technology/blog/polygon-post-quantum-readiness",
         "https://docs.polygon.technology/pos/architecture/heimdall_v2/introduction/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "polygon",
       "id": "polygon-consensus-106"
     },
@@ -3641,7 +3672,7 @@
       "sources": [
         "https://polygon.technology/blog/polygon-post-quantum-readiness"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "polygon",
       "id": "polygon-finality-107"
     },
@@ -3660,7 +3691,7 @@
       "sources": [
         "https://polygon.technology/blog/polygon-post-quantum-readiness"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "polygon",
       "id": "polygon-state-108"
     },
@@ -3686,7 +3717,7 @@
       "sources": [
         "https://polygon.technology/blog/polygon-post-quantum-readiness"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "polygon",
       "id": "polygon-bridges-109"
     },
@@ -3713,7 +3744,7 @@
         "https://tempo.com/developers/docs/accounts/authentication",
         "https://tempo.com/blog/tempo-is-going-post-quantum/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "tempo",
       "id": "tempo-keygen-110"
     },
@@ -3740,7 +3771,7 @@
         "https://tempo.com/developers/docs/accounts/authentication",
         "https://tempo.com/blog/tempo-is-going-post-quantum/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "tempo",
       "id": "tempo-signing-111"
     },
@@ -3766,7 +3797,7 @@
         "https://tempo.com/developers/docs/guide/node/consensus-and-dkg",
         "https://tempo.com/blog/tempo-is-going-post-quantum/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "tempo",
       "id": "tempo-p2p-112"
     },
@@ -3793,7 +3824,7 @@
         "https://tempo.com/developers/docs/guide/node/consensus-and-dkg",
         "https://tempo.com/blog/tempo-is-going-post-quantum/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "tempo",
       "id": "tempo-consensus-113"
     },
@@ -3819,7 +3850,7 @@
         "https://tempo.com/developers/docs/guide/node/consensus-and-dkg",
         "https://tempo.com/blog/tempo-is-going-post-quantum/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "tempo",
       "id": "tempo-finality-114"
     },
@@ -3844,7 +3875,7 @@
       "sources": [
         "https://tempo.com/blog/tempo-is-going-post-quantum/"
       ],
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-07",
       "chain": "tempo",
       "id": "tempo-bridges-115"
     }

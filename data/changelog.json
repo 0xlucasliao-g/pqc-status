@@ -1,6 +1,41 @@
 {
   "entries": [
     {
+      "date": "2026-12-07",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "Another unnumbered draft BIP, \"P2MR ML-DSA-65 Transaction Authorization\" (pure FIPS 204 ML-DSA-65 in a P2MR leaf, depends on BIP-360, regtest prototype), opened as bitcoin/bips PR #2398; open, unmerged. Signing row stays In research.",
+      "url": "https://github.com/bitcoin/bips/pull/2398"
+    },
+    {
+      "date": "2026-12-07",
+      "chain": "monero",
+      "type": "proposal",
+      "summary": "MRL issue #171 proposes a KEM-agnostic 2 KiB per-output blob for Monero's first PQ protocol (candidate KEMs Kopis and Kemeleon; MIKE not recommended yet). Research discussion only; rows stay In research.",
+      "url": "https://github.com/monero-project/research-lab/issues/171"
+    },
+    {
+      "date": "2026-12-07",
+      "chain": "ethereum",
+      "type": "statement",
+      "summary": "Ethereum Foundation says BN254 should be treated as insecure even against classical attackers; L1 not at risk, Tornado Cash users told to withdraw, BN254-based rollups and bridges told to re-examine. Bridges row stays In research.",
+      "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning"
+    },
+    {
+      "date": "2026-12-07",
+      "chain": "ethereum",
+      "type": "statement",
+      "summary": "Vitalik Buterin says BLS12-381 validator signatures are \"no longer comfortably safe\" and an even-more-accelerated bare-bones PQ consensus transition is being planned; no new spec or date (reported by The Block).",
+      "url": "https://www.theblock.co/news/defi/2026-12-06-vitalik-buterin-says-cryptography-behind-ethereums-validators-is-no-longer-comfortably-safe-450816"
+    },
+    {
+      "date": "2026-12-07",
+      "chain": "all",
+      "type": "context",
+      "summary": "OpenAI and Anthropic joint statement (5 Dec): their models found pre-existing weaknesses in some widely used cryptography, algorithms not named; NIST PQC standards unaffected.",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+    },
+    {
       "date": "2026-12-06",
       "chain": "bitcoin",
       "type": "proposal",
