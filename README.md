@@ -5,6 +5,7 @@ A vendor-neutral, static dashboard tracking how major blockchains are preparing 
 - `index.html` + `assets/`: the site (vanilla JS, no build step, no trackers, dark/light theme; only external request is Google Fonts (Inter, JetBrains Mono) with system-font fallback)
 - `data/pqc-status.json`: all data (rows carry source links and `last_checked` dates)
 - `data/changelog.json`: daily update log
+- `data/latest-update.json`: copy for the Latest Update banner at the top of the site
 - `UPDATE_GUIDE.md`: how the daily scan updates the data
 - `tools/validate.py`: data validator (`python3 tools/validate.py [--links]`)
 

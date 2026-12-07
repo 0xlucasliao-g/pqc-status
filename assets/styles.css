@@ -261,3 +261,28 @@ code{font-family:var(--mono);font-size:.85em;background:var(--panel2);padding:1p
   table.stack td[colspan]::before{content:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* Latest Update banner */
+.latest-wrap{padding:16px 0 0}
+.latest-wrap[hidden]{display:none}
+.latest{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;padding:14px 18px 14px 16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--glow)}
+.latest-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.latest-kicker{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.latest-date{font-family:var(--mono);font-size:.76rem;color:var(--muted);border:1px solid var(--line);background:var(--panel2);padding:3px 10px;border-radius:999px}
+.latest-body{font-size:.9rem;line-height:1.6;color:var(--ink)}
+.latest-body p{margin:0 0 .75em}
+.latest-body p:last-child,.latest-body ul:last-child{margin-bottom:0}
+.latest-body p:has(+ ul){margin-bottom:.35em}
+.latest-body ul{margin:0 0 .75em;padding-left:1.2em}
+.latest-body li{margin:0 0 .5em}
+.latest-body li:last-child{margin-bottom:0}
+.latest-body strong{color:var(--ink);font-weight:700}
+.latest-more{display:none;margin-top:10px;background:none;border:0;color:var(--link);font:inherit;font-weight:600;font-size:.84rem;cursor:pointer;padding:0;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--link) 40%,transparent);text-underline-offset:2px}
+.latest-more:hover{text-decoration-color:currentColor}
+.latest-wrap + .hero{padding-top:22px}
+@media (max-width:720px){
+  .latest{padding:12px 14px}
+  .latest-wrap + .hero{padding-top:16px}
+  .latest:not(.is-open) .latest-body{max-height:10.4em;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+  .latest-more{display:inline-flex}
+}

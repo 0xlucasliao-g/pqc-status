@@ -4,7 +4,7 @@
 
   var STATUS_ORDER = ["Not required", "Confirmed solution", "Proposed", "In research", "Unknown", "No solution"];
   var VULN_LABEL = { shor: "Shor-broken", grover: "Grover-weakened", none: "No cryptography", unknown: "Unknown" };
-  var state = { data: null, changelog: null, sortKey: null, sortDir: 1, activeChain: null };
+  var state = { data: null, changelog: null, latest: null, sortKey: null, sortDir: 1, activeChain: null };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function esc(s) {
@@ -33,10 +33,15 @@
   }
 
   function init() {
-    Promise.all([fetchJSON("data/pqc-status.json"), fetchJSON("data/changelog.json").catch(function () { return { entries: [] }; })])
+    Promise.all([
+      fetchJSON("data/pqc-status.json"),
+      fetchJSON("data/changelog.json").catch(function () { return { entries: [] }; }),
+      fetchJSON("data/latest-update.json").catch(function () { return null; })
+    ])
       .then(function (res) {
         state.data = res[0];
         state.changelog = res[1];
+        state.latest = res[2];
         index();
         renderAll();
       })
@@ -71,11 +76,89 @@
   }
   var STATUS_COLOR = { "Confirmed solution": "#15803d", "Proposed": "#2563eb", "In research": "#f59e0b", "No solution": "#dc2626", "Unknown": "#64748b", "Not required": "#2f6f60" };
 
+
+  /* ---------- Latest Update banner (data/latest-update.json) ---------- */
+  function renderMarkdown(src) {
+    function inline(s) {
+      var re = /`([^`]+)`|\[([^\]]+)\]\((https:[^)\s]+)\)|\*\*([^*]+)\*\*/g;
+      var out = "", last = 0, m;
+      while ((m = re.exec(s))) {
+        out += esc(s.slice(last, m.index));
+        if (m[1] != null) {
+          out += "<code>" + esc(m[1]) + "</code>";
+        } else if (m[2] != null) {
+          var u = typeof m[3] === "string" && /^https:\/\//i.test(m[3]) ? m[3] : null;
+          out += u
+            ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(m[2]) + "</a>"
+            : esc(m[0]);
+        } else {
+          out += "<strong>" + esc(m[4]) + "</strong>";
+        }
+        last = re.lastIndex;
+      }
+      return out + esc(s.slice(last));
+    }
+    var lines = String(src == null ? "" : src).replace(/\r\n/g, "\n").split("\n");
+    var html = [], i = 0;
+    while (i < lines.length) {
+      if (lines[i].trim() === "") { i++; continue; }
+      if (/^-\s/.test(lines[i])) {
+        var items = [];
+        while (i < lines.length && /^-\s/.test(lines[i])) {
+          items.push("<li>" + inline(lines[i].replace(/^-\s/, "")) + "</li>");
+          i++;
+        }
+        html.push("<ul>" + items.join("") + "</ul>");
+        continue;
+      }
+      var para = [];
+      while (i < lines.length && lines[i].trim() !== "" && !/^-\s/.test(lines[i])) {
+        para.push(lines[i]);
+        i++;
+      }
+      html.push("<p>" + inline(para.join(" ")) + "</p>");
+    }
+    return html.join("");
+  }
+
+  function renderLatest() {
+    var el = $("#latest-update");
+    if (!el) return;
+    var u = state.latest;
+    if (!u || typeof u.markdown !== "string" || !u.markdown.trim()) {
+      el.hidden = true;
+      el.innerHTML = "";
+      return;
+    }
+    var label = u.label || u.date || "";
+    var dt = typeof u.date === "string" ? u.date : "";
+    el.hidden = false;
+    el.innerHTML =
+      '<aside class="latest" aria-labelledby="latest-kicker">' +
+        '<div class="latest-head">' +
+          '<span class="latest-kicker" id="latest-kicker">Latest Update</span>' +
+          (label ? '<time class="latest-date"' + (dt ? ' datetime="' + esc(dt) + '"' : "") + ">" + esc(label) + "</time>" : "") +
+        "</div>" +
+        '<div class="latest-body" id="latest-body">' + renderMarkdown(u.markdown) + "</div>" +
+        '<button type="button" class="latest-more" id="latest-more" aria-expanded="false" aria-controls="latest-body">Show more</button>' +
+      "</aside>";
+    var btn = $("#latest-more");
+    var box = el.querySelector(".latest");
+    if (btn && box) {
+      btn.addEventListener("click", function () {
+        var open = box.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.textContent = open ? "Show less" : "Show more";
+      });
+    }
+  }
+
   function renderAll() {
     var d = state.data;
     $("#last-updated").innerHTML = "Data updated <strong>" + esc(d.meta.last_updated) + "</strong>";
     $("#hero-scope").textContent = d.chains.length + " chains · " + d.rows.length + " components · " + d.algorithms.length + " algorithms";
     Array.prototype.forEach.call(document.querySelectorAll("[data-icon]"), function (el) { el.innerHTML = icon(el.dataset.icon, 20); });
+    renderLatest();
     renderSummary(); renderLegend(); renderHeatmap(); setupFilters(); renderTable();
     renderChainCards(); renderChainTabs(); renderAlgorithms(); renderChangelog(); renderMethodology();
     setupChrome();

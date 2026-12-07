@@ -6,6 +6,7 @@ The dashboard (`index.html`) renders entirely from two JSON files, so a daily up
 | --- | --- |
 | `data/pqc-status.json` | Source of truth: chains, lifecycle stages, algorithm reference, one row per chain × component |
 | `data/changelog.json` | One entry per meaningful change, newest dates first in the UI |
+| `data/latest-update.json` | Copy for the "Latest Update" banner at the top of the site |
 | `data/snapshots/` | Raw evidence snapshots (e.g. CoinGecko ranking used for chain selection) |
 | `tools/validate.py` | Structural and reference checks; `--links` also checks every URL |
 
@@ -18,9 +19,30 @@ The dashboard (`index.html`) renders entirely from two JSON files, so a daily up
    - update the chain's `summary` / `headline_proposals` if the headline story changed.
 3. **Add a changelog entry** to `data/changelog.json`: `{date, chain, type, summary, url}`. `type` is one of `proposal`, `status-change`, `implementation`, `plan`, `statement`, `context`, `correction`, `initial`.
 4. Set `meta.last_updated` to today (YYYY-MM-DD, Asia/Singapore date is fine; be consistent).
-5. Run `python3 tools/validate.py` (must print `OK`). Weekly, run `python3 tools/validate.py --links`.
-6. Optional local preview: `python3 -m http.server 8000` then open http://localhost:8000.
-7. Commit with a message like `data: 2026-12-05 daily scan (solana SIMD-xxxx, xrpl amendment vote)`.
+5. If something substantive changed, rewrite `data/latest-update.json` (see below). If nothing changed, leave the previous banner alone.
+6. Run `python3 tools/validate.py` (must print `OK`). Weekly, run `python3 tools/validate.py --links`.
+7. Optional local preview: `python3 -m http.server 8000` then open http://localhost:8000.
+8. Commit with a message like `data: 2026-12-05 daily scan (solana SIMD-xxxx, xrpl amendment vote)`.
+
+## Latest Update banner
+
+The site shows a "Latest Update" banner at the top, rendered from `data/latest-update.json`:
+
+```json
+{"date":"2026-12-07","label":"7 Dec 2026","markdown":"..."}
+```
+
+Rewrite this file **only when something substantive changed**, using today's Asia/Singapore date (`date` as YYYY-MM-DD, `label` like `7 Dec 2026`). If the daily scan found nothing new, leave the previous banner as-is (do not bump the date).
+
+Write `markdown` in the same style as the daily summary:
+
+- a short intro line (validation, last-checked, whether any status changed), then "Here's what was new:"
+- one bold-labelled item per chain (`**Bitcoin:** …`); a chain with several points can use a bold heading and `- ` bullets
+- plain full sentences
+- source links set inline on descriptive words (`[bips PR #2398](https://…)`), never bare URLs
+- supported markup only: `**bold**`, `[text](https://url)` links, `` `inline code` ``, `- ` bullet lists, and paragraphs
+
+`tools/validate.py` checks the date format and that every markdown link is `https`.
 
 ## Status rules (keep these strict)
 

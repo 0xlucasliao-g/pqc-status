@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate data/pqc-status.json and data/changelog.json (no dependencies).
+"""Validate data/pqc-status.json, data/changelog.json and data/latest-update.json (no dependencies).
 Usage: python3 tools/validate.py            # structure + reference checks
        python3 tools/validate.py --links    # also HEAD/GET every source URL
 """
@@ -60,8 +60,28 @@ for e in cl.get("entries", []):
     if e.get("chain") != "all" and e.get("chain") not in chains: err(f"changelog: unknown chain {e.get('chain')}")
     if e.get("url") is not None and not is_url(e["url"]): err(f"changelog: bad url {e.get('url')}")
 
+try:
+    latest = json.load(open(f"{ROOT}/data/latest-update.json"))
+except FileNotFoundError:
+    latest = None
+    err("missing data/latest-update.json")
+except json.JSONDecodeError as e:
+    latest = None
+    err(f"latest-update.json: invalid JSON ({e})")
+if latest is not None:
+    if not is_date(latest.get("date")): err("latest-update: date must be YYYY-MM-DD")
+    if not isinstance(latest.get("label"), str) or not latest.get("label").strip():
+        err("latest-update: label required")
+    if not isinstance(latest.get("markdown"), str) or not latest.get("markdown").strip():
+        err("latest-update: markdown required")
+    else:
+        for m in re.finditer(r"\[([^\]]+)\]\(([^)]+)\)", latest["markdown"]):
+            url = m.group(2)
+            if not (isinstance(url, str) and re.match(r"^https://", url)):
+                err(f"latest-update: link must be https: {url}")
+
 if "--links" in sys.argv:
-    urls = set(re.findall(r'https?://[^"\s]+', json.dumps(d) + json.dumps(cl)))
+    urls = set(re.findall(r'https?://[^"\s]+', json.dumps(d) + json.dumps(cl) + json.dumps(latest or {})))
     for u in sorted(urls):
         try:
             req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 pqc-tracker-linkcheck"})
@@ -72,6 +92,6 @@ if "--links" in sys.argv:
 
 for w in warns: print("WARN ", w)
 for e in errors: print("ERROR", e)
-print(f"{len(d['chains'])} chains, {len(d['rows'])} rows, {len(d['algorithms'])} algorithms, {len(cl.get('entries', []))} changelog entries")
+print(f"{len(d['chains'])} chains, {len(d['rows'])} rows, {len(d['algorithms'])} algorithms, {len(cl.get('entries', []))} changelog entries, latest-update {latest.get('date') if latest else 'missing'}")
 print("OK" if not errors else f"{len(errors)} error(s)")
 sys.exit(1 if errors else 0)
