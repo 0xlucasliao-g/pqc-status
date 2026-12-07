@@ -1,6 +1,41 @@
 {
   "entries": [
     {
+      "date": "2026-12-08",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "Bonsai, the hash-based signature for PQ transparent outputs (SLH-DSA structure, BLAKE2, 160-bit hashes, hardware-wallet and high-volume signer modes), published as a draft ZIP in zips PR #1520; open, unmerged. Rows stay In research.",
+      "url": "https://github.com/zcash/zips/pull/1520"
+    },
+    {
+      "date": "2026-12-08",
+      "chain": "zcash",
+      "type": "proposal",
+      "summary": "ZIP 333 \"Post-Quantum Transparent Key and Address Derivation\" opened as draft zips PR #1521 (Bonsai keys via a ZIP 32 subtree, Unified Address receivers); unmerged.",
+      "url": "https://github.com/zcash/zips/pull/1521"
+    },
+    {
+      "date": "2026-12-08",
+      "chain": "monero",
+      "type": "proposal",
+      "summary": "MRL issue #170 proposes migrating FCMP++ to 384-bit elliptic curves over concerns about 256-bit curves; tevador posted a candidate curve cycle over p = 2^383 - 187. Classical hardening, not PQ; signing stays No solution.",
+      "url": "https://github.com/monero-project/research-lab/issues/170"
+    },
+    {
+      "date": "2026-12-08",
+      "chain": "monero",
+      "type": "context",
+      "summary": "MRL issue #169 shares a third-party PQ migration proof of concept and an analysis of seed-phrase security against quantum attackers. Research only.",
+      "url": "https://github.com/monero-project/research-lab/issues/169"
+    },
+    {
+      "date": "2026-12-08",
+      "chain": "all",
+      "type": "context",
+      "summary": "Chrome and Edge plan warnings for P-256 CA chains by March 2027 and Microsoft plans to drop P-256 roots from Windows in Feb 2027; Mozilla says a widely used asymmetric cryptosystem may now be within reach of state actors.",
+      "url": "https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/"
+    },
+    {
       "date": "2026-12-07",
       "chain": "bitcoin",
       "type": "proposal",
