@@ -1,6 +1,27 @@
 {
   "entries": [
     {
+      "date": "2026-12-09",
+      "chain": "bitcoin",
+      "type": "plan",
+      "summary": "Ten developers (AntoineP et al.) posted a high-level design on Delving Bitcoin: a P2MR-like output with SHRINCS signatures (optionally hybrid with P-521) plus a P-521 leaf that a Tripwire can later disable; BIP drafts with code to follow. Signing stays In research.",
+      "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338"
+    },
+    {
+      "date": "2026-12-09",
+      "chain": "ethereum",
+      "type": "plan",
+      "summary": "EF \"PQAI #2: Cryptographic War Mode\": EF favours Hegotá on mainnet in Q1 2027 for execution-layer PQ security, is exploring a Q1 2027 PQ consensus layer (proposal expected on ACD), and expects leanSPHINCS/leanXMSS parameters frozen within days. Not yet scheduled.",
+      "url": "https://blog.ethereum.org/2026/12/08/pqai-2"
+    },
+    {
+      "date": "2026-12-09",
+      "chain": "monero",
+      "type": "status-change",
+      "summary": "MRL issue #172 proposes the lattice-based Raccoon scheme as Monero's PQ spend-authorization signature. Spend-auth signing moves No solution -> In research (discussion only, no spec).",
+      "url": "https://github.com/monero-project/research-lab/issues/172"
+    },
+    {
       "date": "2026-12-08",
       "chain": "zcash",
       "type": "proposal",
