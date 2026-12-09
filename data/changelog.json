@@ -1,6 +1,55 @@
 {
   "entries": [
     {
+      "date": "2026-12-10",
+      "chain": "zcash",
+      "type": "status-change",
+      "summary": "ZIP 273 (Post-Quantum Transparent Protocol, NU8), ZIP 274 (Bonsai hash-based signature) and ZIP 333 (PQ key derivation) merged into the ZIPs repo as drafts. Transparent keygen and signing move In research -> Proposed; nothing deployed yet.",
+      "url": "https://github.com/zcash/zips/pull/1520"
+    },
+    {
+      "date": "2026-12-10",
+      "chain": "zcash",
+      "type": "plan",
+      "summary": "ZIP editors agreed to deploy ML-DSA (FIPS 204) and an ML-DSA hybrid (probably with ECDSA over P-384) for PQ transparent signatures in the network upgrade after NU8; tracked in zips issue #1525, not yet specified.",
+      "url": "https://github.com/zcash/zips/issues/1525"
+    },
+    {
+      "date": "2026-12-10",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "bitcoin/bips PR #2388 merged: BIP-360 (P2MR) restores depth-zero Script execution. BIP-360 remains Draft.",
+      "url": "https://github.com/bitcoin/bips/pull/2388"
+    },
+    {
+      "date": "2026-12-10",
+      "chain": "bitcoin",
+      "type": "proposal",
+      "summary": "bitcoin/bips PR #2395 (unnumbered OP_CHECKSIGPQ extension to BIP-360) closed without merge. Signing stays In research; PR #2398 (ML-DSA-65) is still open.",
+      "url": "https://github.com/bitcoin/bips/pull/2395"
+    },
+    {
+      "date": "2026-12-10",
+      "chain": "solana",
+      "type": "plan",
+      "summary": "Solana Foundation formed a Post-Quantum Working Group with 60 initial members (Anza, Firedancer, Coinbase, Mastercard, Stripe, Ledger and others), reaffirming PQ asset security on mainnet by 31 Mar 2027 and PQ consensus by end of 2027.",
+      "url": "https://solana.com/news/announcing-solanas-post-quantum-working-group"
+    },
+    {
+      "date": "2026-12-10",
+      "chain": "ethereum",
+      "type": "proposal",
+      "summary": "EIP-8291 \"Post-Quantum Privacy Pool for Ethereum\" (hash-based keys, STARK owner proofs, ML-KEM-768 note encryption for shielded pools) opened as EIPs PR #12878; unmerged. App-level, no row status change.",
+      "url": "https://github.com/ethereum/EIPs/pull/12878"
+    },
+    {
+      "date": "2026-12-10",
+      "chain": "all",
+      "type": "context",
+      "summary": "Blockchain Association letter signed by 83 organisations (Coinbase, PayPal, Ripple, Uniswap Labs and others) commits to PQ research, NIST PQC compliance and publishing migration roadmaps (reported by cryptonews.net, citing The Block).",
+      "url": "https://cryptonews.net/news/blockchain/33877706/"
+    },
+    {
       "date": "2026-12-09",
       "chain": "bitcoin",
       "type": "plan",
